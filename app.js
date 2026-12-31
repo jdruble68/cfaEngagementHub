@@ -23,7 +23,8 @@ const state = {
   serverAiReady: false,
   users: [],
   currentUser: null,
-  authRequired: false
+  authRequired: false,
+  adminTab: "settings"
 };
 
 const VIEW_META = {
@@ -37,7 +38,7 @@ const VIEW_META = {
   events: { title: "Events Radar", subtitle: "Turn local events around Peace Haven (01186) into catering leads & blitzes" },
   map: { title: "Trade Area Map", subtitle: "CFA PH Boundaries — live embedded Google My Maps view" },
   spend: { title: "Marketing Spend & ROI", subtitle: "Local marketing investments (% of sales) vs. regional averages" },
-  settings: { title: "Settings & Backup", subtitle: "Store profile, goal settings & JSON backup/restore" },
+  settings: { title: "Administration", subtitle: "Store settings, backup & restore, and user management" },
   "soon-team": { title: "Team Care", subtitle: "Phase 4 module" },
   "soon-guest": { title: "Guest Care (CARES & CEM)", subtitle: "Phase 5 module" },
   "soon-tools": { title: "Printables & Ops Tools", subtitle: "Phase 6 module" }
@@ -2416,7 +2417,32 @@ function renderSettings() {
   document.getElementById("setGeminiKey").value = state.settings.geminiApiKey || "";
   const curModel = state.settings.geminiModel === "gemini-2.5-flash" ? "gemini-3-flash-preview" : (state.settings.geminiModel || "gemini-3-flash-preview");
   document.getElementById("setGeminiModel").value = curModel;
+  switchAdminTab(state.adminTab || "settings");
   renderUserManagement();
+}
+
+const ADMIN_TAB_LABELS = {
+  settings: "Store & Sender Settings",
+  backup: "Backup, Restore & Sample Data",
+  users: "User Management"
+};
+
+function switchAdminTab(tabKey) {
+  const key = ADMIN_TAB_LABELS[tabKey] ? tabKey : "settings";
+  state.adminTab = key;
+  const crumb = document.getElementById("adminCrumbLabel");
+  if (crumb) crumb.textContent = ADMIN_TAB_LABELS[key];
+  document.querySelectorAll(".admin-crumb-btn[data-admin-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.adminTab === key);
+  });
+  const panels = {
+    settings: document.getElementById("adminPanelSettings"),
+    backup: document.getElementById("adminPanelBackup"),
+    users: document.getElementById("adminPanelUsers")
+  };
+  for (const [k, el] of Object.entries(panels)) {
+    if (el) el.style.display = k === key ? "" : "none";
+  }
 }
 
 function renderSidebarUser() {
@@ -2559,7 +2585,19 @@ function bindEvents() {
     if (closeBtn) document.getElementById(closeBtn.dataset.closeModal).classList.remove("open");
   });
 
-  document.getElementById("mobileMenuBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("mobileMenuBtn").onclick = () => {
+    if (window.innerWidth <= 820) {
+      document.getElementById("sidebar").classList.toggle("open");
+    } else {
+      const shell = document.querySelector(".app-shell");
+      const collapsed = shell.classList.toggle("sidebar-collapsed");
+      try { localStorage.setItem("ph_sidebar_collapsed", collapsed ? "1" : "0"); } catch {}
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 220);
+    }
+  };
+  document.querySelectorAll(".admin-crumb-btn[data-admin-tab]").forEach(btn => {
+    btn.onclick = () => switchAdminTab(btn.dataset.adminTab);
+  });
   document.getElementById("closeDrawerBtn").onclick = closeLeadDrawer;
   document.getElementById("leadDrawerOverlay").onclick = e => { if (e.target.id === "leadDrawerOverlay") closeLeadDrawer(); };
 
@@ -2970,6 +3008,11 @@ function showLoginScreen() {
       }
     }
     await store.init({ useRemote: useRemoteDb });
+    try {
+      if (window.innerWidth > 820 && localStorage.getItem("ph_sidebar_collapsed") === "1") {
+        document.querySelector(".app-shell")?.classList.add("sidebar-collapsed");
+      }
+    } catch {}
     await loadUsers();
     renderSidebarUser();
     bindEvents();
