@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeaceHaven CFA — Engagement Hub</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">PH</div>
+        <div class="brand-text">
+          <strong id="sidebarStoreName">PeaceHaven CFA</strong>
+          <span id="sidebarSubtitle">Engagement Hub</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Catering Growth</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="crm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Catering CRM
+          <span class="nav-badge" id="navLeadCount">0</span>
+        </button>
+        <button class="nav-item" data-view="queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Daily Outreach
+          <span class="nav-badge" id="navDueCount">0</span>
+        </button>
+        <button class="nav-item" data-view="sequences">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Email Sequences
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Blitzing Calendar
+        </button>
+        <button class="nav-item" data-view="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Catering Revenue
+        </button>
+        <button class="nav-item" data-view="donations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Donations
+          <span class="nav-badge" id="navDonationPending">0</span>
+        </button>
+        <button class="nav-item" data-view="events">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Events Radar
+          <span class="nav-badge" id="navEventCount">0</span>
+        </button>
+        <button class="nav-item" data-view="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          Trade Area Map
+        </button>
+        <button class="nav-item" data-view="spend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          Marketing Spend
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Coming Next</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="soon-team">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+          Team Care
+          <span class="nav-pill-soon">Soon</span>
+        </button>
+        <button class="nav-item" data-view="soon-guest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Guest Care
+          <span class="nav-pill-soon">Soon</span>
+        </button>
+        <button class="nav-item" data-view="soon-tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Printables &amp; Tools
+          <span class="nav-pill-soon">Soon</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="goal-mini">
+          <div class="goal-mini-top">
+            <span id="sidebarGoalYear">2027 Goal</span>
+            <strong id="sidebarGoalPct">0%</strong>
+          </div>
+          <div class="goal-mini-bar">
+            <div class="goal-mini-fill" id="sidebarGoalFill"></div>
+          </div>
+        </div>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings &amp; Backup
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">PeaceHaven CFA · Catering Growth Hub</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbarActions">
+          <button class="btn btn-secondary" id="btnQuickBlitz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            Schedule Blitz
+          </button>
+          <button class="btn btn-primary" id="btnQuickAddLead">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Lead
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Demo / Empty State Banner -->
+        <div class="banner" id="demoBanner" style="display:none;"></div>
+
+        <!-- VIEW: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="card" style="margin-bottom:18px;" id="growthLeverCard">
+            <div class="card-header">
+              <div>
+                <h3>$600K Growth Lever Calculator (vs. 2026 Baseline)</h3>
+                <p id="leverSubtitle">2026 Peace Haven (01186): $378,513 sales · 2,581 orders · $146.65 avg check</p>
+              </div>
+              <span class="pill pill-proposal" id="leverDeltaPill">+58.5% to Goal</span>
+            </div>
+            <div class="card-body">
+              <div class="lever-grid">
+                <div>
+                  <div class="lever-slider-head">
+                    <label for="leverAvgCheck">Target Average Check</label>
+                    <strong id="leverAvgCheckVal">$185</strong>
+                  </div>
+                  <input type="range" id="leverAvgCheck" class="lever-slider" min="100" max="260" step="5" value="185" />
+                  <div class="cell-sub" style="display:flex;justify-content:space-between;margin-top:4px;">
+                    <span>$100</span>
+                    <span>2026 Avg: $146.65</span>
+                    <span>$260</span>
+                  </div>
+                </div>
+                <div class="lever-stats" id="leverStats"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Monthly Catering Pace</h3>
+                  <p id="monthlyChartSubtitle">Revenue logged vs monthly target</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btnDashLogOrder">+ Log Order</button>
+              </div>
+              <div class="card-body">
+                <div class="month-bars" id="monthlyChart"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Pipeline Funnel</h3>
+                  <p>Active catering leads by stage</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="crm">View CRM →</button>
+              </div>
+              <div class="card-body">
+                <div class="funnel-list" id="funnelList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Today's Outreach Due</h3>
+                  <p>Emails ready for one-click Gmail send</p>
+                </div>
+                <button class="btn btn-primary btn-sm" data-goto="queue">Open Queue</button>
+              </div>
+              <div class="card-body">
+                <div class="action-list" id="dashDueList"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Upcoming Blitzes</h3>
+                  <p>Scheduled drop-bys, tastings &amp; calls</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" data-goto="calendar">Calendar</button>
+              </div>
+              <div class="card-body">
+                <div class="action-list" id="dashBlitzList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: CRM -->
+        <section class="view" id="view-crm">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="input" id="crmSearch" placeholder="Search company, contact, email, or tag..." />
+            </div>
+            <select class="select" id="crmFilterStatus">
+              <option value="">All Statuses</option>
+            </select>
+            <select class="select" id="crmFilterCategory">
+              <option value="">All Categories</option>
+            </select>
+            <select class="select" id="crmFilterPriority">
+              <option value="">All Priorities</option>
+              <option value="A">Tier A (High)</option>
+              <option value="B">Tier B (Medium)</option>
+              <option value="C">Tier C (Low)</option>
+            </select>
+            <button class="btn btn-secondary" id="btnImportCsv">Import CSV</button>
+            <button class="btn btn-secondary" id="btnExportCsv">Export CSV</button>
+          </div>
+
+          <div class="bulk-bar" id="crmBulkBar">
+            <strong id="bulkCountLabel">0 selected</strong>
+            <select class="select" id="bulkSequenceSelect" style="color:#1c1917;">
+              <option value="">Enroll in sequence...</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btnBulkEnroll">Enroll</button>
+            <select class="select" id="bulkStatusSelect" style="color:#1c1917;">
+              <option value="">Change status...</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="btnBulkStatus">Update</button>
+            <button class="btn btn-danger btn-sm" id="btnBulkDelete">Delete</button>
+            <button class="btn btn-ghost btn-sm" id="btnBulkClear" style="color:#d6d3d1;margin-left:auto;">Clear</button>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;"><input type="checkbox" id="crmSelectAll" /></th>
+                    <th>Company / Contact</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Tier</th>
+                    <th>Est. Value</th>
+                    <th>Next Touch</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="crmTableBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span id="crmPageInfo">0 leads</span>
+              <div class="pagination-controls">
+                <button class="btn btn-secondary btn-sm" id="crmPrevPage">Prev</button>
+                <button class="btn btn-secondary btn-sm" id="crmNextPage">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: DAILY OUTREACH QUEUE -->
+        <section class="view" id="view-queue">
+          <div class="toolbar" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <select class="select" id="queueFilter">
+                <option value="due">Due Today &amp; Overdue</option>
+                <option value="upcoming">All Scheduled (Next 30 Days)</option>
+              </select>
+              <span class="cell-sub" id="queueSummary"></span>
+            </div>
+            <button class="btn btn-secondary" data-goto="sequences">Edit Sequences</button>
+          </div>
+          <div class="queue-list" id="queueList"></div>
+        </section>
+
+        <!-- VIEW: SEQUENCES -->
+        <section class="view" id="view-sequences">
+          <div class="sequences-layout">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:13px;color:var(--text-secondary);">Email Sequences</strong>
+                <button class="btn btn-primary btn-sm" id="btnNewSequence">+ New</button>
+              </div>
+              <div id="sequenceList"></div>
+            </div>
+            <div class="card" id="sequenceEditorCard"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: BLITZING CALENDAR -->
+        <section class="view" id="view-calendar">
+          <div class="cal-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="btn btn-secondary btn-sm" id="calPrevBtn">← Prev</button>
+              <h3 id="calMonthTitle" style="margin:0;min-width:165px;text-align:center;"></h3>
+              <button class="btn btn-secondary btn-sm" id="calNextBtn">Next →</button>
+              <button class="btn btn-ghost btn-sm" id="calTodayBtn">Today</button>
+            </div>
+            <button class="btn btn-primary" id="btnCalAddBlitz">+ Schedule Blitz</button>
+          </div>
+          <div class="cal-grid" id="calendarGrid"></div>
+          <div class="card" style="margin-top:18px;">
+            <div class="card-header">
+              <div>
+                <h3>All Scheduled &amp; Recent Blitzes</h3>
+                <p>Click any visit to edit, add to Google Calendar, download .ics, or trigger Post-Blitz follow-up</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date / Time</th>
+                    <th>Company &amp; Contact</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Notes / Samples</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="blitzTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: CATERING REVENUE / ORDERS -->
+        <section class="view" id="view-orders">
+          <div class="kpi-grid" id="ordersKpis"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Logged Catering Orders</h3>
+                <p>Track actual catering revenue toward your annual goal</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnOrdersAdd">+ Log Order</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Customer / Organization</th>
+                    <th>Amount</th>
+                    <th>Notes</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: DONATIONS -->
+        <section class="view" id="view-donations">
+          <div class="kpi-grid" id="donationKpis"></div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Given by Type</h3>
+                  <p>Approved &amp; fulfilled value breakdown</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="funnel-list" id="donationByType"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Given by Category</h3>
+                  <p>Where PeaceHaven CFA gives back most</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="funnel-list" id="donationByCategory"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="input" id="donSearch" placeholder="Search organization, contact, items given..." />
+            </div>
+            <select class="select" id="donFilterStatus">
+              <option value="">All Statuses</option>
+            </select>
+            <select class="select" id="donFilterCategory">
+              <option value="">All Categories</option>
+            </select>
+            <select class="select" id="donFilterType">
+              <option value="">All Types</option>
+            </select>
+            <button class="btn btn-secondary" id="btnExportDonationsCsv">Export CSV</button>
+            <button class="btn btn-primary" id="btnAddDonation">+ Log Request</button>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Organization / Contact</th>
+                    <th>Type &amp; Items</th>
+                    <th>Requested / Given</th>
+                    <th>Event Date</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Quick Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="donationsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: EVENTS RADAR -->
+        <section class="view" id="view-events">
+          <div class="kpi-grid" id="eventKpis"></div>
+
+          <div class="card ai-scout-card" style="margin-bottom:18px;">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <div>
+                <h3>✨ Gemini AI Event &amp; Lead Scout</h3>
+                <p>Live Google Search grounding for high school sports, community events &amp; local doctor/business discovery</p>
+              </div>
+              <span class="pill pill-proposal" id="aiScoutStatusPill">Ready</span>
+            </div>
+            <div class="card-body">
+              <div class="ai-preset-row" id="aiPresetRow"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <select class="select" id="aiScoutMode" style="width:170px;">
+                  <option value="events">Find Events / Games</option>
+                  <option value="leads">Find Businesses / Clinics</option>
+                </select>
+                <input type="text" class="input" id="aiScoutQuery" style="flex:1;min-width:240px;" placeholder="e.g. Find Reagan HS & Mount Tabor home basketball games in January 2027..." />
+                <button class="btn btn-primary" id="btnRunAiScout">Run AI Scout</button>
+              </div>
+              <div id="aiScoutResults" style="margin-top:14px;"></div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="input" id="evtSearch" placeholder="Search event, venue, or promo idea..." />
+            </div>
+            <select class="select" id="evtFilterCategory">
+              <option value="">All Categories</option>
+            </select>
+            <select class="select" id="evtFilterStatus">
+              <option value="">All Statuses</option>
+            </select>
+            <select class="select" id="evtFilterBoundary">
+              <option value="">All Locations</option>
+              <option value="inside">Inside Trade Area Only</option>
+              <option value="nearby">Nearby (Outside Border)</option>
+            </select>
+            <select class="select" id="evtSortBy">
+              <option value="attendance">Sort: Attendance</option>
+              <option value="date">Sort: Soonest Date</option>
+              <option value="distance">Sort: Closest Distance</option>
+            </select>
+            <button class="btn btn-secondary" id="btnImportEventsCsv">Import Portal CSV</button>
+            <button class="btn btn-secondary" id="btnExportEventsCsv">Export CSV</button>
+            <button class="btn btn-primary" id="btnAddEvent">+ Add Event</button>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Event &amp; Venue</th>
+                    <th>Date</th>
+                    <th>Distance</th>
+                    <th>Est. Attendance</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Quick Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="eventsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: MARKETING SPEND & ROI -->
+        <section class="view" id="view-spend">
+          <div class="kpi-grid" id="spendKpis"></div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <h3>Investment by Local Marketing Account (% of Sales)</h3>
+                <p>Compared against Chick-fil-A regional average benchmarks from your portal</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnAddSpend">+ Log Spend</button>
+            </div>
+            <div class="card-body">
+              <div class="spend-bench-list" id="spendBenchmarkChart"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Marketing Investments Log</h3>
+                <p>Track spend alongside attributed catering revenue to measure ROI</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btnExportSpendCsv">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Account</th>
+                    <th>Campaign / Vendor</th>
+                    <th>Spend</th>
+                    <th>Attributed Revenue</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="spendTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: TRADE AREA MAP -->
+        <section class="view" id="view-map">
+          <div class="card">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <div>
+                <h3>CFA PH Boundaries — Interactive Trade Area Map</h3>
+                <p id="mapSubtitle">Your exact KML boundary + geolocated clinics, schools, businesses, churches &amp; nonprofits inside it</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select class="select" id="mapFilterCategory" style="padding:5px 10px;font-size:12.5px;">
+                  <option value="">All Categories + Events</option>
+                  <option value="EVENTS_ONLY">★ Events Radar Only</option>
+                  <option value="Healthcare">Healthcare / Medical</option>
+                  <option value="School">Schools</option>
+                  <option value="Corporate">Businesses / Offices</option>
+                  <option value="Church">Churches</option>
+                  <option value="Nonprofit">Nonprofits / Civic</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="btnMapFitBounds">Reset View</button>
+                <a class="btn btn-primary btn-sm" id="btnOpenFullMap" href="https://www.google.com/maps/d/edit?mid=1gwTV0-q_vNc4TRcrPx6Ziv_O_PrRo0ks&ll=36.172510733818555%2C-80.43753170000001&z=11" target="_blank" rel="noopener">Google My Maps ↗</a>
+              </div>
+            </div>
+            <div id="tradeAreaMapCanvas" style="width:100%;height:calc(100vh - 255px);min-height:520px;background:#eceae5;z-index:1;"></div>
+            <div class="card-body" style="padding:12px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;">
+              <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+                <span><strong style="color:#eab308;">★</strong> Events Radar</span>
+                <span><strong style="color:#dd0031;">●</strong> Healthcare</span>
+                <span><strong style="color:#1d4ed8;">●</strong> Schools</span>
+                <span><strong style="color:#d97706;">●</strong> Businesses</span>
+                <span><strong style="color:#7c3aed;">●</strong> Churches</span>
+                <span><strong style="color:#0f766e;">●</strong> Nonprofits</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-goto="crm">View All in Catering CRM →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: COMING SOON MODULES -->
+        <section class="view" id="view-soon-team"></section>
+        <section class="view" id="view-soon-guest"></section>
+        <section class="view" id="view-soon-tools"></section>
+
+        <!-- VIEW: SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Store &amp; Sender Settings</h3>
+                  <p>Used automatically inside email sequence merge tags</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="settingsForm" class="form-grid">
+                  <div class="form-field">
+                    <label>Store Name</label>
+                    <input class="input" id="setStoreName" required />
+                  </div>
+                  <div class="form-field">
+                    <label>Sender Name</label>
+                    <input class="input" id="setSenderName" required />
+                  </div>
+                  <div class="form-field">
+                    <label>Sender Title</label>
+                    <input class="input" id="setSenderTitle" />
+                  </div>
+                  <div class="form-field">
+                    <label>Sender Email (Gmail)</label>
+                    <input class="input" type="email" id="setSenderEmail" />
+                  </div>
+                  <div class="form-field full">
+                    <label>Catering Website URL</label>
+                    <input class="input" type="url" id="setCateringUrl" />
+                  </div>
+                  <div class="form-field">
+                    <label>Annual Catering Goal ($)</label>
+                    <input class="input" type="number" min="1000" step="1" id="setAnnualGoal" />
+                  </div>
+                  <div class="form-field">
+                    <label>Goal Year</label>
+                    <input class="input" type="number" min="2025" max="2035" id="setGoalYear" />
+                  </div>
+                  <div class="form-field">
+                    <label>Daily Outreach Target (# emails)</label>
+                    <input class="input" type="number" min="1" max="200" id="setDailyTarget" />
+                  </div>
+                  <div class="form-field">
+                    <label>Monthly Donation Budget ($)</label>
+                    <input class="input" type="number" min="0" step="1" id="setDonationBudget" />
+                  </div>
+                  <div class="form-field full">
+                    <label>Operator Email (for approval forwards)</label>
+                    <input class="input" type="email" id="setOperatorEmail" placeholder="operator@example.com" />
+                  </div>
+                  <div class="form-field">
+                    <label>2026 Baseline Catering Sales ($)</label>
+                    <input class="input" type="number" min="0" step="any" id="setBaselineSales" />
+                  </div>
+                  <div class="form-field">
+                    <label>2026 Baseline Orders (#)</label>
+                    <input class="input" type="number" min="0" step="1" id="setBaselineTx" />
+                  </div>
+                  <div class="form-field full">
+                    <label>Est. Total Restaurant Sales ($) — used for % of Sales benchmarks</label>
+                    <input class="input" type="number" min="100000" step="1" id="setTotalStoreSales" />
+                  </div>
+                  <div class="form-field full">
+                    <label>Trade Area Google My Maps Embed URL</label>
+                    <input class="input" type="url" id="setMapEmbedUrl" />
+                  </div>
+                  <div class="form-field">
+                    <label>Gemini API Key (for AI Scout — stored locally)</label>
+                    <input class="input" type="password" id="setGeminiKey" placeholder="AIza..." autocomplete="off" />
+                  </div>
+                  <div class="form-field">
+                    <label>Gemini Model</label>
+                    <select class="select" id="setGeminiModel">
+                      <option value="gemini-3-flash-preview">gemini-3-flash-preview (Recommended)</option>
+                      <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                      <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                      <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Fastest)</option>
+                      <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Deeper Research)</option>
+                    </select>
+                  </div>
+                  <div class="form-field full" style="margin-top:6px;">
+                    <button type="submit" class="btn btn-primary" style="width:fit-content;">Save Settings</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Backup, Restore &amp; Sample Data</h3>
+                  <p>All data saves locally in your browser — export regularly to Google Drive</p>
+                </div>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" id="btnExportBackup">Download JSON Backup</button>
+                  <button class="btn btn-secondary" id="btnImportBackup">Restore JSON Backup</button>
+                  <input type="file" id="backupFileInput" accept=".json" style="display:none;" />
+                </div>
+                <hr style="border:0;border-top:1px solid var(--border);margin:4px 0;" />
+                <div>
+                  <strong style="display:block;margin-bottom:4px;">Demo Dataset</strong>
+                  <p class="cell-sub" style="margin:0 0 10px;">Load sample catering leads, blitzes, and orders to explore the hub, or remove them when you're ready for real data.</p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button class="btn btn-secondary" id="btnLoadDemo">Load Sample Data</button>
+                    <button class="btn btn-danger" id="btnClearDemo">Remove Sample Data</button>
+                  </div>
+                </div>
+                <hr style="border:0;border-top:1px solid var(--border);margin:4px 0;" />
+                <div>
+                  <strong style="display:block;margin-bottom:4px;">Ready for Google Auto-Sync Later?</strong>
+                  <p class="cell-sub" style="margin:0;">This hub already connects with <strong>Gmail</strong> (1-click pre-filled compose), <strong>Google Calendar</strong> (1-click add event + .ics), and <strong>Google Sheets</strong> (CSV import/export). Whenever you want live daily auto-sending, we can plug in a lightweight Google Apps Script bridge.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LEAD DRAWER -->
+  <div class="drawer-overlay" id="leadDrawerOverlay">
+    <div class="drawer">
+      <div class="modal-header">
+        <div>
+          <h3 id="drawerLeadCompany">Lead Details</h3>
+          <span class="cell-sub" id="drawerLeadContact"></span>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="closeDrawerBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-body" id="leadDrawerBody"></div>
+    </div>
+  </div>
+
+  <!-- LEAD MODAL -->
+  <div class="overlay" id="leadModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="leadModalTitle">Add Catering Lead</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="leadModalOverlay">✕</button>
+      </div>
+      <form id="leadForm">
+        <div class="modal-body">
+          <input type="hidden" id="leadId" />
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Company / Organization *</label>
+              <input class="input" id="leadCompany" required />
+            </div>
+            <div class="form-field">
+              <label>Contact Name</label>
+              <input class="input" id="leadContactName" placeholder="e.g. Hannah Brooks" />
+            </div>
+            <div class="form-field">
+              <label>Title / Role</label>
+              <input class="input" id="leadTitle" placeholder="e.g. Office Manager" />
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input class="input" type="email" id="leadEmail" placeholder="name@company.com" />
+            </div>
+            <div class="form-field">
+              <label>Phone</label>
+              <input class="input" id="leadPhone" placeholder="(336) 555-0100" />
+            </div>
+            <div class="form-field">
+              <label>Category</label>
+              <select class="select" id="leadCategory"></select>
+            </div>
+            <div class="form-field">
+              <label>Status</label>
+              <select class="select" id="leadStatus"></select>
+            </div>
+            <div class="form-field">
+              <label>Priority Tier</label>
+              <select class="select" id="leadPriority">
+                <option value="A">Tier A — High Value</option>
+                <option value="B">Tier B — Medium</option>
+                <option value="C">Tier C — Low</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Estimated Order Value ($)</label>
+              <input class="input" type="number" min="0" step="50" id="leadEstValue" placeholder="1000" />
+            </div>
+            <div class="form-field full">
+              <label>Address / Location</label>
+              <input class="input" id="leadAddress" placeholder="Street address for blitz visits" />
+            </div>
+            <div class="form-field">
+              <label>Email Sequence</label>
+              <select class="select" id="leadSequenceId">
+                <option value="">None</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Next Touch Date</label>
+              <input class="input" type="date" id="leadNextTouchDate" />
+            </div>
+            <div class="form-field full">
+              <label>Tags (comma-separated)</label>
+              <input class="input" id="leadTags" placeholder="breakfast, repeat, monthly-meeting" />
+            </div>
+            <div class="form-field full">
+              <label>Notes</label>
+              <textarea class="textarea" id="leadNotes" placeholder="Helpful context about this organization..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="leadModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BLITZ MODAL -->
+  <div class="overlay" id="blitzModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="blitzModalTitle">Schedule Blitz / Visit</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="blitzModalOverlay">✕</button>
+      </div>
+      <form id="blitzForm">
+        <div class="modal-body">
+          <input type="hidden" id="blitzId" />
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Link to Existing Lead (optional)</label>
+              <select class="select" id="blitzLeadId">
+                <option value="">— Standalone / Enter manually —</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Company / Organization *</label>
+              <input class="input" id="blitzCompany" required />
+            </div>
+            <div class="form-field">
+              <label>Contact Name</label>
+              <input class="input" id="blitzContactName" />
+            </div>
+            <div class="form-field">
+              <label>Date *</label>
+              <input class="input" type="date" id="blitzDate" required />
+            </div>
+            <div class="form-field">
+              <label>Time</label>
+              <input class="input" type="time" id="blitzTime" value="09:30" />
+            </div>
+            <div class="form-field">
+              <label>Visit Type</label>
+              <select class="select" id="blitzType">
+                <option value="Drop-By Blitz">Drop-By Blitz</option>
+                <option value="Tasting">Tasting</option>
+                <option value="Follow-Up Call">Follow-Up Call</option>
+                <option value="Event Consultation">Event Consultation</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Status</label>
+              <select class="select" id="blitzStatus">
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Canceled">Canceled</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Location / Address</label>
+              <input class="input" id="blitzLocation" placeholder="Address or Phone Call" />
+            </div>
+            <div class="form-field full">
+              <label>Samples / Materials Dropped Off</label>
+              <input class="input" id="blitzSamples" placeholder="e.g. Biscuit card + catering menu packet" />
+            </div>
+            <div class="form-field full">
+              <label>Notes / Outcome</label>
+              <textarea class="textarea" id="blitzOutcome" placeholder="Who did you speak with? What's the next step?"></textarea>
+            </div>
+            <div class="form-field full">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
+                <input type="checkbox" id="blitzAutoEnroll" />
+                Auto-enroll linked lead into <strong>Post-Blitz Follow-Up</strong> sequence when marked Completed
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="blitzModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Blitz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div class="overlay" id="orderModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Log Catering Order</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="orderModalOverlay">✕</button>
+      </div>
+      <form id="orderForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Link to Customer / Lead (optional)</label>
+              <select class="select" id="orderLeadId">
+                <option value="">— Enter manually —</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Customer / Organization *</label>
+              <input class="input" id="orderCompany" required />
+            </div>
+            <div class="form-field">
+              <label>Order Date *</label>
+              <input class="input" type="date" id="orderDate" required />
+            </div>
+            <div class="form-field">
+              <label>Amount ($) *</label>
+              <input class="input" type="number" min="1" step="0.01" id="orderAmount" required placeholder="850" />
+            </div>
+            <div class="form-field full">
+              <label>Notes</label>
+              <input class="input" id="orderNotes" placeholder="e.g. Monthly office lunch — 40 boxed meals" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="orderModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary">Log Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DONATION MODAL -->
+  <div class="overlay" id="donationModalOverlay">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3 id="donationModalTitle">Log Donation Request</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="donationModalOverlay">✕</button>
+      </div>
+      <form id="donationForm">
+        <div class="modal-body">
+          <input type="hidden" id="donId" />
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Organization / School / Group *</label>
+              <input class="input" id="donOrganization" required placeholder="e.g. Westview Elementary PTA" />
+            </div>
+            <div class="form-field">
+              <label>Contact Name</label>
+              <input class="input" id="donContactName" placeholder="e.g. Kelly Morales" />
+            </div>
+            <div class="form-field">
+              <label>Contact Email</label>
+              <input class="input" type="email" id="donEmail" placeholder="name@org.org" />
+            </div>
+            <div class="form-field">
+              <label>Contact Phone</label>
+              <input class="input" id="donPhone" placeholder="(336) 555-0100" />
+            </div>
+            <div class="form-field">
+              <label>Tax ID / 501(c)(3) # (optional)</label>
+              <input class="input" id="donTaxId" placeholder="56-1234567" />
+            </div>
+            <div class="form-field">
+              <label>Category</label>
+              <select class="select" id="donCategory"></select>
+            </div>
+            <div class="form-field">
+              <label>Donation Type</label>
+              <select class="select" id="donType"></select>
+            </div>
+            <div class="form-field">
+              <label>Status</label>
+              <select class="select" id="donStatus"></select>
+            </div>
+            <div class="form-field">
+              <label>Request Received Date</label>
+              <input class="input" type="date" id="donReceivedDate" />
+            </div>
+            <div class="form-field">
+              <label>Event Date</label>
+              <input class="input" type="date" id="donEventDate" />
+            </div>
+            <div class="form-field">
+              <label>Pickup / Delivery Date</label>
+              <input class="input" type="date" id="donPickupDate" />
+            </div>
+            <div class="form-field full">
+              <label>What Was Requested</label>
+              <input class="input" id="donItemsRequested" placeholder="e.g. 2 Large Nugget Trays + 25 Biscuit Cards" />
+            </div>
+            <div class="form-field">
+              <label>Requested Value ($)</label>
+              <input class="input" type="number" min="0" step="1" id="donRequestedValue" placeholder="250" />
+            </div>
+            <div class="form-field">
+              <label>Actual Value Given ($)</label>
+              <input class="input" type="number" min="0" step="1" id="donGivenValue" placeholder="150" />
+            </div>
+            <div class="form-field full">
+              <label>What Was Actually Given (items / quantity)</label>
+              <input class="input" id="donItemsGiven" placeholder="e.g. 50 Chicken Biscuit cards (leave blank if denied/pending)" />
+            </div>
+            <div class="form-field full">
+              <label>Decision Notes / Reason</label>
+              <textarea class="textarea" id="donDecisionNotes" placeholder="Why approved/denied, pickup instructions, or Operator feedback..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
+          <div id="donModalEmailActions" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary" data-close-modal="donationModalOverlay">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Request</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EVENT MODAL -->
+  <div class="overlay" id="eventModalOverlay">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3 id="eventModalTitle">Add Local Event</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="eventModalOverlay">✕</button>
+      </div>
+      <form id="eventForm">
+        <div class="modal-body">
+          <input type="hidden" id="evtId" />
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Event Name *</label>
+              <input class="input" id="evtName" required placeholder="e.g. RiverRun International Film Festival" />
+            </div>
+            <div class="form-field">
+              <label>Venue / Location</label>
+              <input class="input" id="evtVenue" placeholder="e.g. LJVM Coliseum" />
+            </div>
+            <div class="form-field">
+              <label>Category</label>
+              <select class="select" id="evtCategory"></select>
+            </div>
+            <div class="form-field">
+              <label>Event Date *</label>
+              <input class="input" type="date" id="evtDate" required />
+            </div>
+            <div class="form-field">
+              <label>End Date (optional)</label>
+              <input class="input" type="date" id="evtEndDate" />
+            </div>
+            <div class="form-field">
+              <label>Distance from Store (miles)</label>
+              <input class="input" type="number" min="0" step="0.01" id="evtDistance" placeholder="3.19" />
+            </div>
+            <div class="form-field">
+              <label>Est. Attendance</label>
+              <input class="input" type="number" min="0" step="1" id="evtAttendance" placeholder="14407" />
+            </div>
+            <div class="form-field">
+              <label>Status</label>
+              <select class="select" id="evtStatus"></select>
+            </div>
+            <div class="form-field">
+              <label>Latitude (optional — for Map pin)</label>
+              <input class="input" type="number" step="0.000001" id="evtLat" placeholder="36.0958" />
+            </div>
+            <div class="form-field">
+              <label>Longitude (optional — for Map pin)</label>
+              <input class="input" type="number" step="0.000001" id="evtLng" placeholder="-80.4227" />
+            </div>
+            <div class="form-field full">
+              <label>Notes / Catering Angle</label>
+              <textarea class="textarea" id="evtNotes" placeholder="Who to contact, backstage/VIP/volunteer opportunity..."></textarea>
+            </div>
+            <div class="form-field full">
+              <label>Social / Promo Idea</label>
+              <input class="input" id="evtPromoIdea" placeholder="e.g. Pre-show family pack post + IG countdown" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
+          <div id="evtModalDanger" style="display:flex;gap:8px;"></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary" data-close-modal="eventModalOverlay">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Event</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MARKETING SPEND MODAL -->
+  <div class="overlay" id="spendModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="spendModalTitle">Log Marketing Spend</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="spendModalOverlay">✕</button>
+      </div>
+      <form id="spendForm">
+        <div class="modal-body">
+          <input type="hidden" id="spId" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Date *</label>
+              <input class="input" type="date" id="spDate" required />
+            </div>
+            <div class="form-field">
+              <label>Marketing Account *</label>
+              <select class="select" id="spAccount"></select>
+            </div>
+            <div class="form-field full">
+              <label>Campaign / Vendor *</label>
+              <input class="input" id="spCampaign" required placeholder="e.g. Wake Forest Baseball Banner" />
+            </div>
+            <div class="form-field">
+              <label>Amount Spent ($) *</label>
+              <input class="input" type="number" min="0" step="0.01" id="spAmount" required placeholder="1500" />
+            </div>
+            <div class="form-field">
+              <label>Attributed Revenue ($) (optional)</label>
+              <input class="input" type="number" min="0" step="0.01" id="spRevenue" placeholder="0" />
+            </div>
+            <div class="form-field full">
+              <label>Notes</label>
+              <textarea class="textarea" id="spNotes" placeholder="Results, promo code orders, or renewal notes..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="spendModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Spend</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EVENTS CSV IMPORT MODAL -->
+  <div class="overlay" id="evtCsvModalOverlay">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3>Import Portal Events CSV (Auto-Filtered by KML Boundary)</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="evtCsvModalOverlay">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="cell-sub" style="margin-top:0;">Upload the CSV exported from Chick-fil-A Portal (<em>Events Around Your Restaurant</em>). If Latitude/Longitude columns are present, we automatically check each event against <strong>CFA PH Boundaries.kml</strong>.</p>
+        <input type="file" id="evtCsvFileInput" accept=".csv,text/csv" class="input" style="width:100%;" />
+        <div id="evtCsvMapArea" style="display:none;margin-top:16px;">
+          <strong id="evtCsvPreviewCount"></strong>
+          <div class="map-grid" id="evtCsvMapFields"></div>
+          <div class="form-field" style="margin-top:14px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
+              <input type="checkbox" id="evtCsvOnlyInside" />
+              Only import events strictly <strong>Inside Trade Area</strong> (when coordinates exist)
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="evtCsvModalOverlay">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnRunEvtCsvImport" disabled>Import Events</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV IMPORT MODAL -->
+  <div class="overlay" id="csvModalOverlay">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3>Import Leads from CSV (Google Sheets / Excel)</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="csvModalOverlay">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="cell-sub" style="margin-top:0;">Upload a <code>.csv</code> file exported from Google Sheets or Excel. Duplicate emails are automatically skipped.</p>
+        <input type="file" id="csvFileInput" accept=".csv,text/csv" class="input" style="width:100%;" />
+        <div id="csvMapArea" style="display:none;margin-top:16px;">
+          <strong id="csvPreviewCount"></strong>
+          <div class="map-grid" id="csvMapFields"></div>
+          <div class="form-field" style="margin-top:14px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;">
+              <input type="checkbox" id="csvEnrollCheck" />
+              Optionally enroll imported leads into:
+            </label>
+            <select class="select" id="csvEnrollSeq"></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="csvModalOverlay">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnRunCsvImport" disabled>Import Leads</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="boundary-data.js"></script>
+  <script src="ai-scout.js"></script>
+  <script src="sequences.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

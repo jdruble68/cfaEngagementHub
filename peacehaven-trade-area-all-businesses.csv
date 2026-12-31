@@ -1,0 +1,204 @@
+Company,Category,SubType,Email,Phone,Address,Website,Latitude,Longitude,Notes
+Adult Primary Care,Healthcare,clinic,,,,,36.083793,-80.34552,Type: clinic
+Animal Hospital of Lewisville,Healthcare,veterinary,,,"128 Lowes Foods Drive, Lewisville NC 27023",https://animalhospitaloflewisville.com/,36.100888,-80.412319,Type: veterinary | Website: https://animalhospitaloflewisville.com/
+"Bruce M. Wheeler, DMD, PA",Healthcare,doctor,,,3288 Robinhood Road,,36.115131,-80.311912,Type: doctor
+CVS Pharmacy,Healthcare,pharmacy,,,"3325 Robinhood Road, Winston-Salem NC 27106",https://www.cvs.com/store-locator/winston-salem-nc-pharmacies/3325-robinhood-rd-winston-salem-nc-27106/storeid=3516,36.116452,-80.312206,Type: pharmacy | Website: https://www.cvs.com/store-locator/winston-salem-nc-pharmacies/3325-robinhood-rd-winston-salem-nc-27106/storeid=3516
+Hillsdale Dental,Healthcare,dentist,,,,,36.078965,-80.38867,Type: dentist
+Novant Health Pfafftown Family Medicine,Healthcare,doctor,,,,,36.154368,-80.357978,Type: doctor
+Oakes Animal Hospital,Healthcare,veterinary,,+1 336-986-9388,,,36.083453,-80.345107,Type: veterinary
+Rapid Care - Winston-Salem,Healthcare,sample_collection,support@rapidcaretesting.com,+1-336-464-7163,"5029 Country Club Road, Winston-Salem NC 27104",https://rapidcaretesting.com/,36.085278,-80.349606,Type: sample_collection | Website: https://rapidcaretesting.com/
+Restoration Dental of Winston-Salem,Healthcare,dentist,,,"4721 Country Club Road, Winston-Salem NC 27104",,36.080557,-80.336736,Type: dentist
+Robinhood Family Pharmacy,Healthcare,pharmacy,,+1-336-283-9355,"3424 STE S Robinhood Road, 27106",,36.11654,-80.315858,Type: pharmacy
+Robinhood Integrative Health,Healthcare,doctor,,+1 336 768 3335,"3288 Robinhood Road, NC 27106",https://robinhoodintegrativehealth.com/,36.115052,-80.311848,Type: doctor | Website: https://robinhoodintegrativehealth.com/
+Robinhood Integrative Health Lab,Healthcare,laboratory,,,3288 Robinhood Road,,36.115095,-80.311916,Type: laboratory
+Walgreens,Healthcare,pharmacy,,,"3488 Robinhood Road, Winston-Salem NC 27106",,36.118304,-80.318314,Type: pharmacy
+Winston Salem Family Dental Care,Healthcare,dentist,,,"145 Columbine Drive, Winston-Salem NC 27106",,36.146636,-80.299922,Type: dentist
+Yadkin Vision Center,Healthcare,optometrist,,+1-336-699-8170,"115 Flint Hill Road, East Bend NC 27018",,36.216085,-80.507067,Type: optometrist
+East Bend Elementary School,School,school,,,,,36.213355,-80.507997,Type: school
+Fall Creek Elementary,School,school,,,"2720 Smithtown Road, East Bend NC 27018",https://fcs.yadkin.k12.nc.us/,36.229855,-80.588457,Type: school | Website: https://fcs.yadkin.k12.nc.us/
+Forbush Elementary School,School,school,,,"1400 Bloomtown Road, East Bend NC 27018",https://fes.yadkin.k12.nc.us/,36.123468,-80.495763,Type: school | Website: https://fes.yadkin.k12.nc.us/
+Forbush High School,School,school,,,"1525 Falcon Road, East Bend NC 27018",https://fhs.yadkin.k12.nc.us/,36.143227,-80.556784,Type: school | Website: https://fhs.yadkin.k12.nc.us/
+Forbush Middle School,School,school,,,"1431 Falcon Road, East Bend NC 27018",https://fms.yadkin.k12.nc.us/,36.141259,-80.556084,Type: school | Website: https://fms.yadkin.k12.nc.us/
+Forsyth Country Day School,School,school,,,"5501 Shallowford Road, Lewisville NC 27023",,36.102225,-80.38899,Type: school
+Jefferson Elementary School,School,school,,,,,36.125417,-80.348063,Type: school
+Jefferson Middle School,School,school,,,"3500 Sally Kirk Road, Winston-Salem NC 27106",,36.116526,-80.320607,Type: school
+Lewisville Elementary School,School,school,,,,,36.09473,-80.419644,Type: school
+Lewisville Middle School,School,school,,,"1115 Lewisville Vienna Road, Lewisville NC 27023",,36.119386,-80.398143,Type: school
+Meadowlark Middle and Elementary Schools,School,school,,,,,36.100441,-80.362598,Type: school
+Mount Tabor High School,School,school,,,,,36.126452,-80.313118,Type: school
+Oak Grove School,School,school,,,,,36.17236,-80.320885,Type: school
+Old Richmond Elementary School,School,school,,,,,36.205568,-80.38887,Type: school
+Old Town Elementary School,School,school,,,,,36.164599,-80.332146,Type: school
+Ronald W. Reagan High School,School,school,,,,,36.170411,-80.364584,Type: school
+Sherwood Forest Elementary School,School,school,,,"1055 Yorkshire Road, Winston-Salem NC 27106",,36.106526,-80.310607,Type: school
+South Fork Elementary School,School,school,,,,,36.084582,-80.325052,Type: school
+Speas Elementary School,School,school,,,,,36.12986,-80.29644,Type: school
+Vienna Elementary School,School,school,,,,,36.141249,-80.389221,Type: school
+Wake Forest University,School,university,,,,,36.134335,-80.278115,Type: university
+Wake Forest University School of Business,School,university,,,"1834 Wake Forest Rd, Winston Salem NC 27109",,36.136398,-80.278335,Type: university
+Wesley B Speas Elementary School,School,school,,,,,36.130462,-80.296231,Type: school
+67 Tire & Automotive,Corporate,Shop: tyres,,+1-336-699-8313,"6553 NC-67, Boonville NC 27011",,36.223452,-80.604021,Type: Shop: tyres
+A Cleaner World,Corporate,Shop: dry_cleaning,,,,,36.118706,-80.317238,Type: Shop: dry_cleaning
+ABC Store,Corporate,Shop: alcohol,,,"6850 Shallowford Road, Lewisville NC 27023",,36.095523,-80.42914,Type: Shop: alcohol
+Ace Hardware,Corporate,Shop: doityourself,,+1 336-768-3886,"3450 Robinhood Road, Winston Salem NC 27106-4702",,36.116629,-80.316068,Type: Shop: doityourself
+Advance Auto Parts,Corporate,Shop: car_parts,,,,,36.084604,-80.34584,Type: Shop: car_parts
+Allegacy Federal Credit Union,Corporate,bank,,,,,36.117741,-80.31422,Type: bank
+Allegacy Federal Credit Union Stadium Ticket Office,Corporate,Shop: ticket,,,,,36.131448,-80.255452,Type: Shop: ticket
+Allstate,Corporate,insurance,,,,,36.118422,-80.316503,Type: insurance
+Bespoke Cyclery,Corporate,Shop: bicycle,info@ridebespoke.com,+1-336-528-4011,"6275 Shallowford Rd, Lewisville NC 27023",https://www.ridebespoke.com/,36.100387,-80.413868,Type: Shop: bicycle | Website: https://www.ridebespoke.com/
+Bliss Nail & Spa,Corporate,Shop: beauty,,,,,36.083559,-80.345553,Type: Shop: beauty
+Campus Book Store,Corporate,Shop: yes,,,,,36.134436,-80.278942,Type: Shop: yes
+Campus Clothing Store,Corporate,Shop: gift,,,,,36.134325,-80.277419,Type: Shop: gift
+Cricket's Nest Craft Store,Corporate,Shop: art,,,"4401 Country Club Road, Winston-Salem NC 27101",,36.084711,-80.325992,Type: Shop: art
+Crossroads Cycling Co - Clemmons,Corporate,Shop: bicycle,,+1-336-893-8535,"1325 Lewisville Clemmons Road, Lewisville NC 27023",https://crossroadscyclingco.com/,36.078914,-80.389288,Type: Shop: bicycle | Website: https://crossroadscyclingco.com/
+Crossroads Hardware,Corporate,Shop: hardware,,+1-336-699-3935,"2412 Smithtown Road, East Bend NC 27018",,36.22334,-80.59633,Type: Shop: hardware
+Crown Trophy,Corporate,Shop: trophy,,,,,36.145846,-80.300458,Type: Shop: trophy
+Cutter's Mart,Corporate,Shop: convenience,,+13369618700,"1420 Speer Bridge Road, Yadkinville NC 27055",,36.119551,-80.545671,Type: Shop: convenience
+David's Cleaners INC,Corporate,Shop: dry_cleaning,,,,,36.117517,-80.315144,Type: Shop: dry_cleaning
+Dewey's Bakery,Corporate,Shop: bakery,,+1-336-724-0559,"2876 Reynolda Road, Winston-Salem NC 27106",,36.142911,-80.300512,Type: Shop: bakery
+Dollar General,Corporate,Shop: variety_store,,+1-336-815-0055,"103 Main Street, East Bend NC 27018",https://www.dollargeneral.com/store-directory/nc/east-bend/10957,36.216044,-80.507985,Type: Shop: variety_store | Website: https://www.dollargeneral.com/store-directory/nc/east-bend/10957
+Dollar Tree,Corporate,Shop: variety_store,,,"3440 Robinhood Road, Winston-Salem NC 27106",https://www.dollartree.com/locations/nc/winston-salem/5377/,36.116698,-80.316155,Type: Shop: variety_store | Website: https://www.dollartree.com/locations/nc/winston-salem/5377/
+DTC Sounds,Corporate,Shop: car_repair,,,3200 Indiana Avenue,,36.132427,-80.243931,Type: Shop: car_repair
+Edward Jones,Corporate,financial_advisor,,,3288 Robinhood Road,,36.115003,-80.311884,Type: financial_advisor
+Engage Web Marketing,Corporate,it,,,"141 Evergreen Drive, Winston Salem NC 27106",http://www.engagewebmarketing.com,36.120166,-80.303838,Type: it | Website: http://www.engagewebmarketing.com
+Express Oil Change & Tire Engineers,Corporate,Shop: tyres,,+1-336-727-3681,"3499 Robinhood Road, Winston-Salem NC 27106",https://www.expressoil.com/stores/winston-salem/nc/6212/,36.118981,-80.318098,Type: Shop: tyres | Website: https://www.expressoil.com/stores/winston-salem/nc/6212/
+Extra Space Storage,Corporate,Shop: storage_rental,,,,,36.115115,-80.310178,Type: Shop: storage_rental
+Family Fare,Corporate,Shop: convenience,,+1 336 924 3368,"3836 Reynolda Road, Winston-Salem NC 27106",,36.163079,-80.328345,Type: Shop: convenience
+Firestone,Corporate,Shop: car_repair,,,,,36.142589,-80.297569,Type: Shop: car_repair
+First Citizens,Corporate,bank,,,,,36.118178,-80.313769,Type: bank
+Food Lion,Corporate,Shop: supermarket,,,"3800 Reynolda Road, Winston-Salem NC 27106",,36.161378,-80.326699,Type: Shop: supermarket
+Food Mart,Corporate,Shop: convenience,,,,,36.13383,-80.278355,Type: Shop: convenience
+Frame It,Corporate,Shop: doityourself,,,,,36.114522,-80.312842,Type: Shop: doityourself
+Gerald Pardue Automotive,Corporate,Shop: car_repair,,,"6300 Tobaccoville Road, Tobaccoville NC 27050",,36.205528,-80.387668,Type: Shop: car_repair
+Goodwill,Corporate,Shop: charity,,,,,36.119223,-80.317417,Type: Shop: charity
+Goodyear,Corporate,Shop: car_repair,,,,,36.09379,-80.368628,Type: Shop: car_repair
+Great Clips,Corporate,Shop: hairdresser,,,"148 Lowes Foods Drive, Lewisville NC 27023",https://salons.greatclips.com/us/nc/lewisville/148-lowes-foods-dr,36.100937,-80.412396,Type: Shop: hairdresser | Website: https://salons.greatclips.com/us/nc/lewisville/148-lowes-foods-dr
+Harris Teeter,Corporate,Shop: supermarket,,+1 336-760-0116,"1955 Peace Haven Road, Winston-Salem NC 27106",https://www.harristeeter.com/stores/grocery/nc/winston-salem/whitaker-square/097/00127,36.117988,-80.310708,Type: Shop: supermarket | Website: https://www.harristeeter.com/stores/grocery/nc/winston-salem/whitaker-square/097/00127
+Hayworth-Miller Funeral Homes & Crematory,Corporate,Shop: funeral_directors,,,"6685 Shallowford Road, Lewisville NC 27023",,36.094788,-80.425849,Type: Shop: funeral_directors
+Hilltop,Corporate,Shop: convenience,,+13369221335,"9510 Reynolda Road, Reynolda Rd NC 27050",,36.208467,-80.42207,Type: Shop: convenience
+Hobson Performance Cars,Corporate,Shop: car,,+1-336-813-1258,"117 NC-67, East Bend NC 27018",,36.215588,-80.505472,Type: Shop: car
+House of Cards,Corporate,Shop: games,,+1-336-930-5151,4007 Country Club Road,https://www.wshouseofcards.com/,36.090073,-80.318624,Type: Shop: games | Website: https://www.wshouseofcards.com/
+Huff Funeral Home,Corporate,Shop: funeral_directors,,+1-336-699-3131,"212 Main Street, East Bend NC 27018",,36.216478,-80.503413,Type: Shop: funeral_directors
+J&W Tire and Automotive,Corporate,Shop: tyres,,+1-336-923-5141,"7695 Reynolda Road, Pfafftown NC 27040",,36.201528,-80.386786,Type: Shop: tyres
+James River Equipment,Corporate,Shop: lawn_mower,,,"8106 Reynolda Road, Pfafftown NC 27040",,36.20127,-80.392359,Type: Shop: lawn_mower
+Ken's Bike Shop,Corporate,Shop: bicycle,,+1-336-724-9688,"2750 Reynolda Road, Winston-Salem NC 27106",https://kensbikeshop.com/,36.141774,-80.297742,Type: Shop: bicycle | Website: https://kensbikeshop.com/
+Lewisville Drug Company,Corporate,Shop: chemist,,,"6715 Shallowford Road, Lewisville NC 27023",,36.094456,-80.42663,Type: Shop: chemist
+Lidl,Corporate,Shop: supermarket,,+1 844-747-5435,"2445 Fairlawn Drive, Winston Salem NC 27106",,36.143762,-80.292332,Type: Shop: supermarket
+LJVM Coiseum Box Office,Corporate,Shop: ticket,,,,,36.127081,-80.257628,Type: Shop: ticket
+Lowes Foods,Corporate,Shop: supermarket,,,,,36.143305,-80.300341,Type: Shop: supermarket
+MATA Grocery #2,Corporate,Shop: convenience,,+1-336-699-8586,"6725 NC-67, East Bend NC 27018",,36.223081,-80.597323,Type: Shop: convenience
+Mt. Tabor Barbershop,Corporate,Shop: hairdresser,,,,,36.119414,-80.317101,Type: Shop: hairdresser
+Nationwide,Corporate,insurance,,,,,36.118716,-80.316217,Type: insurance
+O’Brien’s Deli,Corporate,Shop: deli,jliebman@obriensdelinc.com,+1-336-765-9722,"4001 Country Club Road, 27104",http://obriensdelinc.com,36.090092,-80.318454,Type: Shop: deli | Website: http://obriensdelinc.com
+Panera Bread,Corporate,Shop: convenience,,,,,36.145491,-80.301161,Type: Shop: convenience
+Parrish Tire and Automotive,Corporate,Shop: tyres,,,,,36.117308,-80.313429,Type: Shop: tyres
+Pet Supplies Plus,Corporate,Shop: pet,,,"2812 Reynolda Road, Winston-Salem NC 27106",,36.141871,-80.300415,Type: Shop: pet
+Piedmont Federal Savings Bank,Corporate,bank,,,"2095 Peace Haven Road North, Winston-Salem NC 27106",,36.1195,-80.311137,Type: bank
+Pinnacle Bank,Corporate,bank,,,,,36.116302,-80.315311,Type: bank
+Play It Again Sports,Corporate,Shop: sports,,,,,36.085156,-80.348806,Type: Shop: sports
+Publix,Corporate,Shop: supermarket,,+1 336-815-6007,"5525 Robin Lark Circle, Winston-Salem NC 27106-9906",https://www.publix.com/locations/1858,36.120481,-80.369383,Type: Shop: supermarket | Website: https://www.publix.com/locations/1858
+Reynolda Manner Shopping Center,Corporate,Shop: mall,,,,,36.143234,-80.300476,Type: Shop: mall
+Rovinhood Integrative Health Store,Corporate,Shop: nutrition_supplements,,,3288 Robinhood Road,,36.114982,-80.311708,Type: Shop: nutrition_supplements
+Sewingly Yours,Corporate,Shop: sewing,,,,,36.078852,-80.389125,Type: Shop: sewing
+Sheetz,Corporate,Shop: convenience,,+1 336-608-4630,"2985 Fairlawn Drive, Winston Salem NC 27106",https://orders.sheetz.com/findasheetz/store/633,36.142107,-80.292366,Type: Shop: convenience | Website: https://orders.sheetz.com/findasheetz/store/633
+Sherwood Flower Shop,Corporate,Shop: florist,,+1-336-765-5621,"3437 Robinhood Road, Winston-Salem NC 27106",https://www.sherwoodflowershop.com/,36.117672,-80.315384,Type: Shop: florist | Website: https://www.sherwoodflowershop.com/
+Speedway,Corporate,Shop: convenience,,,"104 West Nc Highway 67 Bypass, East Bend NC 27018",https://www.speedway.com/locations/NC/East-Bend/104--W-NC-Highway-67,36.21551,-80.507528,Type: Shop: convenience | Website: https://www.speedway.com/locations/NC/East-Bend/104--W-NC-Highway-67
+Sundry,Corporate,Shop: convenience,,,,,36.132991,-80.277498,Type: Shop: convenience
+The Cleaners,Corporate,Shop: dry_cleaning,,,,,36.078394,-80.335638,Type: Shop: dry_cleaning
+The Fresh Market,Corporate,Shop: supermarket,,,"3285 Robinhood Road, Winston-Salem NC 27106",,36.115766,-80.311174,Type: Shop: supermarket
+The Golden Apple Inc.,Corporate,Shop: variety_store,,,,,36.116852,-80.316514,Type: Shop: variety_store
+TJ Maxx,Corporate,Shop: department_store,,,,,36.114505,-80.313154,Type: Shop: department_store
+TJ's Deli & Grill,Corporate,Shop: deli,,+1-336-760-0488,5017 Country Club Road,https://tjsdeligrill.com/,36.08514,-80.349461,Type: Shop: deli | Website: https://tjsdeligrill.com/
+Truliant Federal Credit Union,Corporate,bank,,,,,36.116905,-80.31521,Type: bank
+Tuesday Morning,Corporate,Shop: houseware,,,,,36.117251,-80.310837,Type: Shop: houseware
+Valvoline,Corporate,Shop: car_repair,,,,https://store.vioc.com/nc/winstonsalem/oil-change-gm0001.html,36.116716,-80.31474,Type: Shop: car_repair | Website: https://store.vioc.com/nc/winstonsalem/oil-change-gm0001.html
+Verizon,Corporate,Shop: mobile_phone,,,3300 Robinhood Road,,36.115258,-80.312182,Type: Shop: mobile_phone
+Walmart Neighborhood Market,Corporate,Shop: supermarket,,+1 336-245-3007,"5175 Brookberry Park Avenue, Winston-Salem NC 27104",https://www.walmart.com/store/6814-winston-salem-nc,36.094018,-80.367437,Type: Shop: supermarket | Website: https://www.walmart.com/store/6814-winston-salem-nc
+Wells Fargo,Corporate,bank,,,,,36.116857,-80.313679,Type: bank
+"Westside Motor Company Reynolda Rd, Pfafftown, NC 27040",Corporate,Shop: car_repair,,,"7931 Reynolda Road, Pfafftown NC 27040",,36.201823,-80.388014,Type: Shop: car_repair
+All Faith Mission,Church,Church,,,,,36.129305,-80.48339,Type: Church
+Awake Church,Church,Church,,,,,36.152963,-80.312648,Type: Church
+Baltimore United Methodist Church,Church,Church,,,,,36.148194,-80.526725,Type: Church
+Benbow Chapel African Methodist Episcopal Zion Church,Church,african_methodist_episcopal_zion,,,,,36.217361,-80.495335,Type: african_methodist_episcopal_zion
+Bethabara Church,Church,Church,,,,,36.154927,-80.296965,Type: Church
+Bethabara Moravian Church,Church,moravian,,,,,36.152419,-80.294526,Type: moravian
+Bethania Moravian Church,Church,moravian,bethaniaoffice@triad.twcbc.com,+1 336 922 1284,"5545 Main Street, Bethania NC 27010",https://bethaniamoravianchurch.org/,36.180811,-80.338064,Type: moravian | Website: https://bethaniamoravianchurch.org/
+Brookstown United Methodist Church,Church,methodist,,,"6274 Yadkinville Road, pfafftown NC 27040",,36.136748,-80.40324,Type: methodist
+Brookstown-Zion Church,Church,Church,,,,,36.138193,-80.409221,Type: Church
+Calvary Baptist Church,Church,baptist,,,,,36.083741,-80.349734,Type: baptist
+Center Grove Church,Church,Church,,,,,36.225139,-80.400054,Type: Church
+Church of the Living God,Church,Church,,,,,36.174027,-80.416444,Type: Church
+College Park Baptist Church,Church,baptist,,,,,36.135876,-80.296124,Type: baptist
+Davis Chapel,Church,Church,,,,,36.135625,-80.279017,Type: Church
+Deep Creek Primitive Baptist Church,Church,baptist,,,,,36.249027,-80.581727,Type: baptist
+Donnaha Church,Church,Church,,,,,36.239686,-80.438468,Type: Church
+Doubs Church,Church,Church,,,,,36.177638,-80.397554,Type: Church
+East Bend Baptist Church,Church,baptist,,,,,36.2175,-80.512492,Type: baptist
+East Bend Friends Church,Church,Church,,,,,36.21506,-80.512707,Type: Church
+East Bend United Methodist Church,Church,Church,,,,,36.216528,-80.502558,Type: Church
+Elm Grove Church,Church,Church,,,,,36.192916,-80.378387,Type: Church
+Emmanuel Baptist Church,Church,baptist,,,"407 Petree Road, Winston-Salem NC 27106",,36.128571,-80.316423,Type: baptist
+Enon Baptist Church,Church,baptist,,,,,36.140416,-80.467279,Type: baptist
+Fairview Moravian Church,Church,moravian,,,,,36.126808,-80.292649,Type: moravian
+First Assembly of God,Church,Church,,,,,36.141051,-80.276828,Type: Church
+Forbush Baptist Church,Church,baptist,,,,,36.124304,-80.549504,Type: baptist
+Forbush Friends Church,Church,Church,,,,,36.199027,-80.573671,Type: Church
+Friendship Baptist Church,Church,baptist,,,,,36.263472,-80.563949,Type: baptist
+Grapevine Church,Church,Church,,,,,36.118749,-80.435611,Type: Church
+Hall Creek Tabernacle,Church,Church,,,,,36.242361,-80.545893,Type: Church
+Hope Presbyterian Church,Church,presbyterian,,,"2050 Peace Haven Road North, Winston-Salem NC 27106",,36.120055,-80.312094,Type: presbyterian
+Ketner Chapel,Church,Church,,,,,36.087915,-80.344775,Type: Church
+Kingdom Hall of Jehovah’s Witnesses,Church,jehovahs_witness,,+1-336-961-2436,"1624 Union Cross Church Road, Yadkinville NC 27055",https://www.jw.org/,36.154747,-80.617402,Type: jehovahs_witness | Website: https://www.jw.org/
+Lewisville United Methodist Church,Church,Church,,,,,36.099323,-80.414623,Type: Church
+Lewsiville Baptist Church,Church,Church,,,,,36.096838,-80.418531,Type: Church
+Lutheran Church of the Epiphany,Church,lutheran,,,,,36.108473,-80.307339,Type: lutheran
+Macedonia Methodist Church,Church,Church,,,,,36.213088,-80.478543,Type: Church
+Maple Springs Church,Church,Church,,,,,36.134582,-80.290884,Type: Church
+Maplewood Baptist Church,Church,Church,,,,,36.1222,-80.638583,Type: Church
+Maplewood Fellowship Hall,Church,Church,,,,,36.12175,-80.638206,Type: Church
+Middle Cross Church,Church,Church,,,,,36.227639,-80.433111,Type: Church
+Mount Bethel Baptist Church,Church,baptist,,,,,36.192639,-80.520892,Type: baptist
+Mount Carmel Friends Church,Church,Church,,,,,36.150415,-80.562282,Type: Church
+Mount Pleasant United Methodist Church,Church,Church,,,,,36.222637,-80.637285,Type: Church
+Mount Tabor United Methodist Church,Church,methodist,,,"3543 Robinhood Road, Winston-Salem NC 27106",,36.121297,-80.320933,Type: methodist
+Mount Zion Baptist Church,Church,baptist,,,,,36.138047,-80.594062,Type: baptist
+New Bethel Church,Church,Church,,,,,36.211039,-80.418345,Type: Church
+New Birth Worship Center,Church,Church,,,"1033 New Birth Drive, East Bend NC 27018",,36.214978,-80.469076,Type: Church
+New Church,Church,Church,,,"3640 Reynolda Road, Winston Salem NC 27106",,36.155493,-80.316879,Type: Church
+New Home United Methodist Church,Church,Church,,+13366992288,"3340 Smithtown Road, East Bend NC 27018",,36.229171,-80.565838,Type: Church
+New Hope Church,Church,Church,,,,,36.099582,-80.433389,Type: Church
+Old Richmond Church,Church,Church,,,,,36.210138,-80.388387,Type: Church
+Olivet Moravian Church,Church,Church,,,,,36.125366,-80.371234,Type: Church
+Patterson Grove African Methodist Episcopal Zion Church,Church,african_methodist_episcopal_zion,,,,,36.169582,-80.556449,Type: african_methodist_episcopal_zion
+Pilot View Friends Church,Church,Church,,,,,36.146248,-80.603395,Type: Church
+Pleasant Hill Church,Church,Church,,,,,36.183749,-80.410332,Type: Church
+Prospect United Methodist Church,Church,Church,,+13366993350,"3541 Smithtown Road, East Bend NC 27018",,36.224906,-80.557992,Type: Church
+Richmond Hill Baptist Church,Church,baptist,,,,,36.246805,-80.613673,Type: baptist
+Robinhood Road Baptist Church,Church,Church,,,,,36.121699,-80.372293,Type: Church
+Shacktown Church of Christ,Church,Church,,,,,36.117158,-80.594439,Type: Church
+Shady Grove Methodist Church,Church,Church,,,,,36.240695,-80.523114,Type: Church
+Sharon Church,Church,Church,,,,,36.095945,-80.380994,Type: Church
+Shiloh Church,Church,Church,,,"703 Lewisville Vienna Road, Lewisville NC 27023",,36.107807,-80.403034,Type: Church
+Stony Knoll Methodist Church,Church,Church,,,,,36.18125,-80.480335,Type: Church
+Sugartown Church,Church,Church,,,,,36.14847,-80.613395,Type: Church
+Temple Baptist Church,Church,baptist,,,"7035 Franklin Road, Lewisville NC 27023",https://templebaptistchurch.info/,36.113324,-80.404751,Type: baptist | Website: https://templebaptistchurch.info/
+The Lighthouse of Lewisville,Church,Church,,,,,36.102704,-80.414138,Type: Church
+Trinity Methodist Church,Church,united_methodist,,,,,36.090316,-80.31471,Type: united_methodist
+True Gospel Church,Church,Church,,,,,36.228472,-80.402832,Type: Church
+Union Cross Friends Church,Church,Church,,,,,36.183331,-80.603442,Type: Church
+Union Grove Baptist Church,Church,baptist,,,,,36.208749,-80.608951,Type: baptist
+Wait Chapel,Church,baptist,,,"1834 Wake Forest Road, Winston Salem NC 27109",,36.135228,-80.278992,Type: baptist
+Boy Scout Troop 919 Building,Nonprofit,community_centre,,,,,36.138478,-80.40021,Type: community_centre
+East Bend Fire Department,Nonprofit,fire_station,,+1-336-699-8663,"200 School Street, East Bend NC 27018",,36.214703,-80.508539,Type: fire_station
+East Bend Senior Community Center,Nonprofit,community_centre,,+1-336-699-5100,"473 East Main Street, East Bend NC 27018",,36.217075,-80.493271,Type: community_centre
+Enon Station,Nonprofit,fire_station,,,"1340 Flint Hill Road, East Bend NC 27018",,36.149551,-80.467113,Type: fire_station
+Fall Creek Volunteer Fire Department,Nonprofit,fire_station,,+1-336-699-3950,"2416 Smithtown Road, East Bend NC 27018",,36.223704,-80.596209,Type: fire_station
+FORBUSH FIRE DEPARTMENT,Nonprofit,fire_station,,+13369618376,"4725 Old US-421 East, Yadkinville NC 27055",,36.114765,-80.518959,Type: fire_station
+G Galloway Reynolds Community Center,Nonprofit,community_centre,,,,,36.096073,-80.419679,Type: community_centre
+Harmony at Brookberry Farm,Nonprofit,social_facility,,,"526 Brookberry Heights Crossing, Winston-Salem NC 27106",,36.100532,-80.366946,Type: social_facility
+Lewisville Fire Station #11,Nonprofit,fire_station,,,,,36.094831,-80.417798,Type: fire_station
+Mary Alice Warren Community Center,Nonprofit,community_centre,,,,,36.088905,-80.413654,Type: community_centre
+Old Richmond Fire Department,Nonprofit,fire_station,,+1-336-924-6867,"7975 Reynolda Road, Pfafftown NC 27040",,36.202945,-80.388024,Type: fire_station
+South Fork Community Center,Nonprofit,community_centre,,,"4403 Country Club Road, Winston-Salem NC 27101",,36.084499,-80.326529,Type: community_centre
+"Southbound Model Railroaders, Inc.",Nonprofit,community_centre,,,,https://www.facebook.com/Southbound-Model-Railroaders-Inc-153145434710159/,36.085174,-80.326639,Type: community_centre | Website: https://www.facebook.com/Southbound-Model-Railroaders-Inc-153145434710159/
+WCCC Basketball Center,Nonprofit,community_centre,,,"6130 Yadkinville Road, Pfafftown NC 27040",,36.137749,-80.399807,Type: community_centre
