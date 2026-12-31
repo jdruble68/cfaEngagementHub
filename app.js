@@ -20,7 +20,10 @@ const state = {
   calMonth: new Date().getMonth(),
   parsedCsv: null,
   parsedEvtCsv: null,
-  serverAiReady: false
+  serverAiReady: false,
+  users: [],
+  currentUser: null,
+  authRequired: false
 };
 
 const VIEW_META = {
@@ -2413,6 +2416,119 @@ function renderSettings() {
   document.getElementById("setGeminiKey").value = state.settings.geminiApiKey || "";
   const curModel = state.settings.geminiModel === "gemini-2.5-flash" ? "gemini-3-flash-preview" : (state.settings.geminiModel || "gemini-3-flash-preview");
   document.getElementById("setGeminiModel").value = curModel;
+  renderUserManagement();
+}
+
+function renderSidebarUser() {
+  const bar = document.getElementById("sidebarUserBar");
+  if (!bar) return;
+  if (state.authRequired && state.currentUser) {
+    document.getElementById("sidebarUserName").textContent = state.currentUser.name || state.currentUser.username;
+    document.getElementById("sidebarUserRole").textContent = state.currentUser.role === "admin" ? "Admin" : "Team Member";
+    bar.style.display = "flex";
+  } else {
+    bar.style.display = "none";
+  }
+}
+
+async function loadUsers() {
+  if (store.mode === "remote") {
+    try {
+      const res = await fetch("/api/users");
+      if (res.ok) {
+        state.users = await res.json();
+        return;
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+  state.users = await store.getAll("users");
+}
+
+function formatUserLastLogin(iso) {
+  if (!iso) return "Never";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "Never";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function renderUserManagement() {
+  const tbody = document.getElementById("usersTableBody");
+  const note = document.getElementById("userMgmtModeNote");
+  const addBtn = document.getElementById("btnAddUser");
+  if (!tbody) return;
+
+  const isAdmin = !state.currentUser || state.currentUser.role === "admin";
+  if (addBtn) addBtn.style.display = isAdmin ? "" : "none";
+  if (note) {
+    note.textContent = store.mode === "remote"
+      ? "Manage team logins, roles, and password resets for PeaceHaven CFA Hub (synced with Railway PostgreSQL)."
+      : "Manage team accounts locally. Deploy to Railway with PostgreSQL to enforce sign-in across devices.";
+  }
+
+  if (!state.users.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="cell-sub" style="text-align:center;padding:18px;">No users configured yet. Click <strong>+ Add User</strong> to create one.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = state.users.map(u => {
+    const isSelf = state.currentUser && state.currentUser.id === u.id;
+    const roleBadge = u.role === "admin"
+      ? `<span class="badge badge-brand">Admin</span>`
+      : `<span class="badge badge-neutral">Team Member</span>`;
+    const statusBadge = u.active !== false
+      ? `<span class="badge badge-success">Active</span>`
+      : `<span class="badge badge-danger">Disabled</span>`;
+    const passHint = store.mode === "remote" && !u.hasPassword
+      ? `<span class="cell-sub" style="display:block;color:#b45309;">No personal password set (uses APP_PASSWORD)</span>`
+      : "";
+    const actions = isAdmin ? `
+      <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" data-user-edit="${esc(u.id)}">Edit / Reset Password</button>
+        ${isSelf ? "" : `<button type="button" class="btn btn-ghost btn-sm" data-user-toggle="${esc(u.id)}">${u.active !== false ? "Disable" : "Enable"}</button>`}
+        ${isSelf ? "" : `<button type="button" class="btn btn-danger btn-sm" data-user-delete="${esc(u.id)}">Delete</button>`}
+      </div>
+    ` : `<span class="cell-sub">Admin only</span>`;
+
+    return `
+      <tr>
+        <td>
+          <strong>${esc(u.name)}</strong>
+          ${isSelf ? `<span class="badge badge-neutral" style="margin-left:6px;">You</span>` : ""}
+        </td>
+        <td>
+          <code>${esc(u.username)}</code>
+          ${u.email ? `<div class="cell-sub">${esc(u.email)}</div>` : ""}
+          ${passHint}
+        </td>
+        <td>${roleBadge}</td>
+        <td>${statusBadge}</td>
+        <td class="cell-sub">${esc(formatUserLastLogin(u.lastLogin))}</td>
+        <td style="text-align:right;">${actions}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function openUserModal(user = null) {
+  const isEdit = Boolean(user);
+  document.getElementById("userModalTitle").textContent = isEdit ? `Edit User — ${user.name}` : "Add User";
+  document.getElementById("userEditId").value = isEdit ? user.id : "";
+  document.getElementById("userNameInput").value = isEdit ? user.name : "";
+  document.getElementById("userUsernameInput").value = isEdit ? user.username : "";
+  document.getElementById("userEmailInput").value = isEdit ? (user.email || "") : "";
+  document.getElementById("userRoleInput").value = isEdit ? (user.role || "staff") : "staff";
+  document.getElementById("userActiveInput").checked = isEdit ? user.active !== false : true;
+  const passInput = document.getElementById("userPasswordInput");
+  passInput.value = "";
+  passInput.type = "password";
+  document.getElementById("btnToggleUserPass").textContent = "Show";
+  document.getElementById("userPasswordLabel").textContent = isEdit ? "Reset Password (leave blank to keep current)" : "Password";
+  document.getElementById("userPasswordHint").textContent = isEdit
+    ? "Enter a new password to reset it, or leave blank to keep the existing password."
+    : "Set a password for this user (minimum 4 characters).";
+  openModal("userModalOverlay");
 }
 
 function renderComingSoon(viewKey) {
@@ -2654,6 +2770,173 @@ function bindEvents() {
     toast("Sample data removed", "info");
     await refreshData();
   };
+
+  // User Management
+  document.getElementById("btnAddUser").onclick = () => openUserModal(null);
+
+  document.getElementById("btnToggleUserPass").onclick = () => {
+    const inp = document.getElementById("userPasswordInput");
+    const btn = document.getElementById("btnToggleUserPass");
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    btn.textContent = isPass ? "Hide" : "Show";
+  };
+
+  document.getElementById("userForm").onsubmit = async e => {
+    e.preventDefault();
+    const editId = document.getElementById("userEditId").value.trim();
+    const payload = {
+      name: document.getElementById("userNameInput").value.trim(),
+      username: document.getElementById("userUsernameInput").value.trim().toLowerCase(),
+      email: document.getElementById("userEmailInput").value.trim(),
+      role: document.getElementById("userRoleInput").value,
+      active: document.getElementById("userActiveInput").checked,
+      password: document.getElementById("userPasswordInput").value
+    };
+
+    try {
+      if (store.mode === "remote") {
+        const res = await fetch(editId ? `/api/users/${encodeURIComponent(editId)}` : "/api/users", {
+          method: editId ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Could not save user.");
+      } else {
+        const existing = editId ? state.users.find(u => u.id === editId) : null;
+        const record = {
+          id: editId || makeId("user"),
+          name: payload.name,
+          username: payload.username,
+          email: payload.email,
+          role: payload.role,
+          active: payload.active,
+          hasPassword: Boolean(payload.password || existing?.hasPassword),
+          lastLogin: existing?.lastLogin || null,
+          createdAt: existing?.createdAt || new Date().toISOString()
+        };
+        await store.put("users", record);
+      }
+      closeModal("userModalOverlay");
+      await loadUsers();
+      renderUserManagement();
+      toast(editId ? "User updated!" : "User added!", "success");
+    } catch (err) {
+      toast(err.message || "Failed to save user.", "error");
+    }
+  };
+
+  document.getElementById("usersTableBody").onclick = async e => {
+    const editBtn = e.target.closest("[data-user-edit]");
+    if (editBtn) {
+      const u = state.users.find(x => x.id === editBtn.dataset.userEdit);
+      if (u) openUserModal(u);
+      return;
+    }
+
+    const toggleBtn = e.target.closest("[data-user-toggle]");
+    if (toggleBtn) {
+      const u = state.users.find(x => x.id === toggleBtn.dataset.userToggle);
+      if (!u) return;
+      try {
+        if (store.mode === "remote") {
+          const res = await fetch(`/api/users/${encodeURIComponent(u.id)}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ active: u.active === false })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Could not update user.");
+        } else {
+          await store.put("users", { ...u, active: u.active === false });
+        }
+        await loadUsers();
+        renderUserManagement();
+        toast(u.active === false ? "User enabled." : "User disabled.", "info");
+      } catch (err) {
+        toast(err.message, "error");
+      }
+      return;
+    }
+
+    const delBtn = e.target.closest("[data-user-delete]");
+    if (delBtn) {
+      const u = state.users.find(x => x.id === delBtn.dataset.userDelete);
+      if (!u || !confirm(`Delete user "${u.name}" (${u.username})?`)) return;
+      try {
+        if (store.mode === "remote") {
+          const res = await fetch(`/api/users/${encodeURIComponent(u.id)}`, { method: "DELETE" });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Could not delete user.");
+        } else {
+          await store.delete("users", u.id);
+        }
+        await loadUsers();
+        renderUserManagement();
+        toast("User deleted.", "info");
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    }
+  };
+
+  const logoutBtn = document.getElementById("btnLogout");
+  if (logoutBtn) {
+    logoutBtn.onclick = async () => {
+      await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      window.location.reload();
+    };
+  }
+}
+
+function showLoginScreen() {
+  return new Promise(resolve => {
+    const overlay = document.getElementById("loginOverlay");
+    const form = document.getElementById("loginForm");
+    const errBox = document.getElementById("loginError");
+    const passInput = document.getElementById("loginPassword");
+    const toggleBtn = document.getElementById("btnToggleLoginPass");
+    const submitBtn = document.getElementById("btnLoginSubmit");
+
+    overlay.style.display = "flex";
+    errBox.style.display = "none";
+
+    toggleBtn.onclick = () => {
+      const isPass = passInput.type === "password";
+      passInput.type = isPass ? "text" : "password";
+      toggleBtn.textContent = isPass ? "Hide" : "Show";
+    };
+
+    form.onsubmit = async e => {
+      e.preventDefault();
+      errBox.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            identifier: document.getElementById("loginIdentifier").value.trim(),
+            password: passInput.value,
+            rememberMe: document.getElementById("loginRememberMe").checked
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Sign in failed.");
+        state.currentUser = data.user;
+        overlay.style.display = "none";
+        resolve();
+      } catch (err) {
+        errBox.textContent = err.message || "Invalid username or password.";
+        errBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    };
+  });
 }
 
 /* ================= BOOT ================= */
@@ -2662,17 +2945,33 @@ function bindEvents() {
     let useRemoteDb = false;
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       try {
+        const authRes = await fetch("/api/auth/me");
+        if (authRes.ok) {
+          const authInfo = await authRes.json();
+          state.authRequired = Boolean(authInfo.authRequired);
+          state.currentUser = authInfo.user || null;
+          if (state.authRequired && !authInfo.authenticated) {
+            await showLoginScreen();
+          }
+        }
+      } catch {
+        // Ignore if served from a static server without /api/auth/me
+      }
+      try {
         const cfgRes = await fetch("/api/config");
         if (cfgRes.ok) {
           const cfg = await cfgRes.json();
           state.serverAiReady = Boolean(cfg.serverAiReady);
           useRemoteDb = Boolean(cfg.dbReady);
+          if (cfg.currentUser) state.currentUser = cfg.currentUser;
         }
       } catch {
         // Ignore if served from a static server without /api/config
       }
     }
     await store.init({ useRemote: useRemoteDb });
+    await loadUsers();
+    renderSidebarUser();
     bindEvents();
     await refreshData();
   } catch (err) {

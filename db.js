@@ -1,7 +1,7 @@
 /* PeaceHaven CFA Marketing Hub — IndexedDB Layer & CSV Helpers */
 
 const DB_NAME = "PeaceHavenMarketingDB";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 const DEFAULT_SETTINGS = {
   storeName: "PeaceHaven CFA",
@@ -437,6 +437,9 @@ function openDatabase() {
       if (!db.objectStoreNames.contains("marketingSpend")) {
         db.createObjectStore("marketingSpend", { keyPath: "id" });
       }
+      if (!db.objectStoreNames.contains("users")) {
+        db.createObjectStore("users", { keyPath: "id" });
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -460,6 +463,16 @@ class HubStore {
     const settings = await this.getSettings();
     if (!settings) {
       await this.saveSettings(DEFAULT_SETTINGS);
+    }
+    if (this.mode === "local") {
+      const localUsers = await this.getAll("users");
+      if (!localUsers.length) {
+        const now = new Date().toISOString();
+        await this.bulkPut("users", [
+          { id: "user-admin", username: "admin", name: "Joe Ruble (Admin)", email: "jruble@wcatrojans.org", role: "admin", active: true, hasPassword: false, lastLogin: null, createdAt: now },
+          { id: "user-dawn", username: "dawn", name: "Dawn", email: "peacehavencfa@gmail.com", role: "admin", active: true, hasPassword: false, lastLogin: null, createdAt: now }
+        ]);
+      }
     }
     const seqs = await this.getAll("sequences");
     if (!seqs.length) {

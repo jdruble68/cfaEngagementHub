@@ -101,6 +101,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Settings &amp; Backup
         </button>
+        <div class="sidebar-user-bar" id="sidebarUserBar" style="display:none;">
+          <div class="sidebar-user-info">
+            <strong id="sidebarUserName">User</strong>
+            <span id="sidebarUserRole">Admin</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnLogout" title="Sign out">Sign Out</button>
+        </div>
       </div>
     </aside>
 
@@ -720,6 +727,35 @@
               </div>
             </div>
           </div>
+
+          <div class="card" style="margin-top:18px;">
+            <div class="card-header">
+              <div>
+                <h3>User Management</h3>
+                <p id="userMgmtModeNote">Manage team logins, roles, and password resets for PeaceHaven CFA Hub</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddUser">+ Add User</button>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Username / Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Last Login</th>
+                      <th style="text-align:right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersTableBody">
+                    <tr><td colspan="6" class="cell-sub" style="text-align:center;padding:18px;">Loading users...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -1201,6 +1237,93 @@
         <button type="button" class="btn btn-secondary" data-close-modal="csvModalOverlay">Cancel</button>
         <button type="button" class="btn btn-primary" id="btnRunCsvImport" disabled>Import Leads</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT USER MODAL -->
+  <div class="modal-overlay" id="userModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Add User</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="userModalOverlay">✕</button>
+      </div>
+      <form id="userForm">
+        <input type="hidden" id="userEditId" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Full Name *</label>
+              <input class="input" id="userNameInput" placeholder="e.g. Dawn" required />
+            </div>
+            <div class="form-field">
+              <label>Username (for sign-in) *</label>
+              <input class="input" id="userUsernameInput" placeholder="e.g. dawn" autocomplete="off" required />
+            </div>
+            <div class="form-field full">
+              <label>Email (optional — can also be used to sign in)</label>
+              <input class="input" type="email" id="userEmailInput" placeholder="dawn@peacehavencfa.com" />
+            </div>
+            <div class="form-field">
+              <label>Role</label>
+              <select class="select" id="userRoleInput">
+                <option value="admin">Admin (Full access + User Management)</option>
+                <option value="staff">Team Member</option>
+              </select>
+            </div>
+            <div class="form-field" style="justify-content:flex-end;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:22px;">
+                <input type="checkbox" id="userActiveInput" checked />
+                Account Active
+              </label>
+            </div>
+            <div class="form-field full">
+              <label id="userPasswordLabel">Password</label>
+              <div class="password-wrap">
+                <input class="input" type="password" id="userPasswordInput" placeholder="Minimum 4 characters" autocomplete="new-password" />
+                <button type="button" class="btn btn-ghost btn-sm password-toggle" id="btnToggleUserPass">Show</button>
+              </div>
+              <span class="cell-sub" id="userPasswordHint">Set a password for this user to sign in on the hosted hub.</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="userModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveUser">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGN-IN OVERLAY (Hosted Auth) -->
+  <div class="login-overlay" id="loginOverlay" style="display:none;">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">PH</div>
+        <div>
+          <strong>PeaceHaven CFA</strong>
+          <span>Engagement Hub Sign In</span>
+        </div>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="form-field">
+          <label>Username or Email</label>
+          <input class="input" id="loginIdentifier" placeholder="e.g. dawn or admin" autocomplete="username" required />
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input class="input" type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="btn btn-ghost btn-sm password-toggle" id="btnToggleLoginPass">Show</button>
+          </div>
+        </div>
+        <label class="login-remember">
+          <input type="checkbox" id="loginRememberMe" checked />
+          Remember me on this browser for 30 days
+        </label>
+        <div class="login-error" id="loginError" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="width:100%;justify-content:center;">Sign In</button>
+        <p class="cell-sub" style="margin:6px 0 0;text-align:center;">Tip: Sign in with your username (e.g. <code>dawn</code> or <code>admin</code>) or email address.</p>
+      </form>
     </div>
   </div>
 
