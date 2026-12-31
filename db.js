@@ -1,7 +1,7 @@
 /* PeaceHaven CFA Marketing Hub — IndexedDB Layer & CSV Helpers */
 
 const DB_NAME = "PeaceHavenMarketingDB";
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 const DEFAULT_SETTINGS = {
   storeName: "PeaceHaven CFA",
@@ -439,6 +439,9 @@ function openDatabase() {
       }
       if (!db.objectStoreNames.contains("users")) {
         db.createObjectStore("users", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("printables")) {
+        db.createObjectStore("printables", { keyPath: "id" });
       }
     };
     req.onsuccess = () => resolve(req.result);

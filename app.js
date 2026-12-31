@@ -12,6 +12,7 @@ const state = {
   donations: [],
   events: [],
   marketingSpend: [],
+  printables: [],
   crmPage: 1,
   crmPageSize: 25,
   selectedLeadIds: new Set(),
@@ -24,7 +25,10 @@ const state = {
   users: [],
   currentUser: null,
   authRequired: false,
-  adminTab: "settings"
+  adminTab: "settings",
+  toolsTab: "flyer",
+  toolsChecklistItems: [],
+  toolsInitialized: false
 };
 
 const VIEW_META = {
@@ -38,10 +42,10 @@ const VIEW_META = {
   events: { title: "Events Radar", subtitle: "Turn local events around Peace Haven (01186) into catering leads & blitzes" },
   map: { title: "Trade Area Map", subtitle: "CFA PH Boundaries — live embedded Google My Maps view" },
   spend: { title: "Marketing Spend & ROI", subtitle: "Local marketing investments (% of sales) vs. regional averages" },
+  tools: { title: "Printables & Tools", subtitle: "Catering flyers, shift checklists, QR signage & saved templates" },
   settings: { title: "Administration", subtitle: "Store settings, backup & restore, and user management" },
   "soon-team": { title: "Team Care", subtitle: "Phase 4 module" },
-  "soon-guest": { title: "Guest Care (CARES & CEM)", subtitle: "Phase 5 module" },
-  "soon-tools": { title: "Printables & Ops Tools", subtitle: "Phase 6 module" }
+  "soon-guest": { title: "Guest Care (CARES & CEM)", subtitle: "Phase 5 module" }
 };
 
 const SOON_CONTENT = {
@@ -151,6 +155,7 @@ async function refreshData() {
   state.donations = await store.getAll("donations");
   state.events = await store.getAll("events");
   state.marketingSpend = await store.getAll("marketingSpend");
+  state.printables = await store.getAll("printables");
 
   if (!state.activeSequenceId && state.sequences.length) {
     state.activeSequenceId = state.sequences[0].id;
@@ -172,6 +177,8 @@ function updateChrome() {
 
   document.getElementById("navLeadCount").textContent = state.leads.length;
   document.getElementById("navDueCount").textContent = getDueLeads("due").length;
+  const savedBadge = document.getElementById("toolsSavedCount");
+  if (savedBadge) savedBadge.textContent = state.printables.length;
   const pendingDonCount = state.donations.filter(d => d.status === "Pending Review" || d.status === "Needs Operator").length;
   const donBadge = document.getElementById("navDonationPending");
   if (donBadge) donBadge.textContent = pendingDonCount;
@@ -247,6 +254,7 @@ function renderCurrentView() {
     case "events": renderEvents(); break;
     case "map": renderMap(); break;
     case "spend": renderSpend(); break;
+    case "tools": renderTools(); break;
     case "settings": renderSettings(); break;
     default:
       if (SOON_CONTENT[state.view]) renderComingSoon(state.view);
@@ -2445,6 +2453,327 @@ function switchAdminTab(tabKey) {
   }
 }
 
+/* ================= PRINTABLES & TOOLS ================= */
+const TOOLS_TAB_LABELS = {
+  flyer: "Catering & Blitz Flyers",
+  checklist: "Event & Shift Checklists",
+  qr: "QR Code Signage",
+  saved: "Saved Printables"
+};
+
+const FLYER_PRESETS = {
+  corporate: {
+    headline: "Elevate Your Next Team Lunch",
+    subheadline: "Fresh, hot Chick-fil-A® Catering delivered on time from PeaceHaven",
+    offer: "Complimentary Chocolate Chunk Cookie Tray on your first $150+ catering order!",
+    bullets: "Hot Chick-fil-A® Nuggets, Chick-n-Strips™ & Sandwich Trays\nIndividually packaged meals for meetings & trainings\nSetup plates, napkins, utensils & sauces included\nReliable on-time delivery across Winston-Salem & Clemmons"
+  },
+  school: {
+    headline: "Thanking Our Local Teachers & Staff",
+    subheadline: "Custom breakfast & lunch catering packages for schools & PTOs",
+    offer: "Ask about our School & Educator Appreciation Bundle Pricing!",
+    bullets: "Chick-n-Minis™ & Biscuit Trays for morning staff meetings\nBoxed lunches & nugget trays for teacher workdays\nSpirit Night fundraising partnerships available\nEasy online ordering & tax-exempt invoicing"
+  },
+  church: {
+    headline: "Fellowship Made Effortless",
+    subheadline: "Delicious Chick-fil-A® Catering for church gatherings, youth & small groups",
+    offer: "Serving groups of 10 to 500+ with warm, generous hospitality",
+    bullets: "Packaged meals or family-style hot trays\nFresh-brewed Iced Tea & Lemonade gallons\nCookie & Brownie trays for fellowship events\nFlexible pickup or local delivery"
+  },
+  spirit: {
+    headline: "Join Us for Spirit Night!",
+    subheadline: "Dine in or mobile order to support our community partner",
+    offer: "Mention this flyer or use the event code in the Chick-fil-A® App!",
+    bullets: "Bring your family, friends, and teammates\nApplies to Drive-Thru, Carry-Out & Mobile Orders\nA portion of event sales goes directly to your organization\nHosted by Chick-fil-A PeaceHaven Road"
+  }
+};
+
+const CHECKLIST_PRESETS = {
+  blitz: {
+    title: "Catering Blitz Drop-By Kit",
+    items: [
+      "Print 25 current Catering Menus & Promo Flyers",
+      "Pack 25 Dawn business cards & sample menu magnets",
+      "Prepare fresh cookie/nugget sample trays (check temp & labels)",
+      "Verify Blitz route list & addresses from Blitzing Calendar",
+      "Bring tablet/phone with PeaceHaven Hub open to log notes",
+      "Confirm follow-up sequence enrollment for every stop"
+    ]
+  },
+  spirit: {
+    title: "Spirit Night / Community Event Setup",
+    items: [
+      "Confirm Spirit Night flyer & QR code signage at registers",
+      "Brief Front-of-House team on event code & greeting",
+      "Set up community table / cow mascot photo spot (if scheduled)",
+      "Verify social media reminder post went live",
+      "Track total event receipts & submit recap to Operator"
+    ]
+  },
+  delivery: {
+    title: "Large Catering Order Prep & Delivery",
+    items: [
+      "Double-check order ticket: trays, sauces, utensils, plates & napkins",
+      "Confirm gallons of Iced Tea / Lemonade + ice & cups",
+      "Verify delivery address, contact phone & gate/suite instructions",
+      "Load hot bags cleanly & depart 15 minutes early",
+      "Send thank-you & re-order QR card with delivery"
+    ]
+  },
+  school: {
+    title: "School / Teacher Appreciation Setup",
+    items: [
+      "Confirm school front-office check-in & parking instructions",
+      "Pack Teacher Appreciation flyers & catering QR cards",
+      "Label all trays clearly (dietary / gluten-free items separated)",
+      "Bring serving tongs, napkins, plates & tablecloth",
+      "Take a quick setup photo for social & log order in Hub"
+    ]
+  }
+};
+
+const QR_PRESETS = {
+  catering: {
+    title: "Order Chick-fil-A® Catering",
+    subtitle: "Scan to view our catering menu & schedule pickup or delivery",
+    footer: "Chick-fil-A® PeaceHaven Road · Store #01186"
+  },
+  blitz: {
+    title: "Book a Free Office Tasting",
+    subtitle: "Scan to request catering info or a complimentary sample drop-by",
+    footer: "Hosted by Dawn · Community Engagement Director"
+  },
+  custom: {
+    title: "Connect With PeaceHaven CFA",
+    subtitle: "Scan this code with your phone camera",
+    footer: "Chick-fil-A® PeaceHaven Road"
+  }
+};
+
+function makeQrSvg(url, cellSize = 4) {
+  const safeUrl = (url || "").trim() || "https://www.chick-fil-a.com/catering";
+  if (typeof window.qrcode === "function") {
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(safeUrl);
+      qr.make();
+      return qr.createSvgTag({ cellSize, margin: 2 });
+    } catch {
+      // Fallback below
+    }
+  }
+  const encoded = encodeURIComponent(safeUrl);
+  return `<img src="https://api.qrserver.com/v1/create-qr-code/?size=${cellSize * 38}x${cellSize * 38}&data=${encoded}" alt="QR Code" style="display:block;width:${cellSize * 36}px;height:${cellSize * 36}px;" />`;
+}
+
+function printPrintableElement(el) {
+  if (!el) return;
+  el.classList.add("printing-active");
+  const cleanup = () => el.classList.remove("printing-active");
+  window.addEventListener("afterprint", cleanup, { once: true });
+  window.print();
+  setTimeout(cleanup, 1500);
+}
+
+function applyFlyerPreset(key) {
+  const p = FLYER_PRESETS[key] || FLYER_PRESETS.corporate;
+  const s = state.settings;
+  document.getElementById("flyerHeadline").value = p.headline;
+  document.getElementById("flyerSubheadline").value = p.subheadline;
+  document.getElementById("flyerOffer").value = p.offer;
+  document.getElementById("flyerBullets").value = p.bullets;
+  document.getElementById("flyerContact").value = `${s.senderName || "Dawn"} · ${s.senderTitle || "Community Engagement Director"} · ${s.senderEmail || "peacehavencfa@gmail.com"}`;
+  renderFlyerPreview();
+}
+
+function renderFlyerPreview() {
+  const el = document.getElementById("flyerPreview");
+  if (!el) return;
+  const s = state.settings;
+  const headline = document.getElementById("flyerHeadline").value.trim() || "Chick-fil-A® Catering";
+  const subheadline = document.getElementById("flyerSubheadline").value.trim();
+  const offer = document.getElementById("flyerOffer").value.trim();
+  const bullets = (document.getElementById("flyerBullets").value || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const contact = document.getElementById("flyerContact").value.trim();
+  const qrSvg = makeQrSvg(s.cateringUrl, 3);
+
+  el.innerHTML = `
+    <div class="flyer-top-brand">
+      <div class="flyer-brand-left">
+        <div class="brand-mark">PH</div>
+        <div>
+          <strong style="font-size:16px;display:block;">${esc(s.storeName || "PeaceHaven CFA")}</strong>
+          <span style="font-size:12px;color:#57534e;">Store #${esc(s.storeNumber || "01186")} · Catering &amp; Community Engagement</span>
+        </div>
+      </div>
+      <span class="badge badge-brand">Catering</span>
+    </div>
+    <div>
+      <h2 class="flyer-headline">${esc(headline)}</h2>
+      ${subheadline ? `<p class="flyer-subheadline">${esc(subheadline)}</p>` : ""}
+    </div>
+    ${offer ? `<div class="flyer-offer-box">${esc(offer)}</div>` : ""}
+    <div class="flyer-body-grid">
+      <ul class="flyer-bullets">
+        ${bullets.map(b => `<li>${esc(b)}</li>`).join("")}
+      </ul>
+      <div class="flyer-qr-box">
+        ${qrSvg}
+        <span>Scan to Order Online</span>
+      </div>
+    </div>
+    <div class="flyer-footer">
+      <span>${esc(contact)}</span>
+      <strong>${esc(s.cateringUrl || "https://www.chick-fil-a.com/catering")}</strong>
+    </div>
+  `;
+}
+
+function applyChecklistPreset(key) {
+  const p = CHECKLIST_PRESETS[key] || CHECKLIST_PRESETS.blitz;
+  document.getElementById("checklistTitle").value = p.title;
+  if (!document.getElementById("checklistDate").value) {
+    document.getElementById("checklistDate").value = todayStr();
+  }
+  if (!document.getElementById("checklistOwner").value) {
+    document.getElementById("checklistOwner").value = state.settings.senderName || "Dawn";
+  }
+  state.toolsChecklistItems = p.items.map(text => ({ id: makeId("chk"), text, done: false }));
+  renderChecklistPreview();
+}
+
+function renderChecklistPreview() {
+  const el = document.getElementById("checklistPreview");
+  const prog = document.getElementById("checklistProgressLabel");
+  if (!el) return;
+  const title = document.getElementById("checklistTitle").value.trim() || "Event / Shift Checklist";
+  const date = document.getElementById("checklistDate").value;
+  const owner = document.getElementById("checklistOwner").value.trim();
+  const items = state.toolsChecklistItems || [];
+  const doneCount = items.filter(i => i.done).length;
+  if (prog) prog.textContent = `${doneCount} of ${items.length} completed`;
+
+  el.innerHTML = `
+    <div class="flyer-top-brand">
+      <div>
+        <h2 style="margin:0;font-size:20px;">${esc(title)}</h2>
+        <div style="font-size:12.5px;color:#57534e;margin-top:4px;">
+          ${esc(state.settings.storeName || "PeaceHaven CFA")}
+          ${date ? ` · Date: <strong>${esc(date)}</strong>` : ""}
+          ${owner ? ` · Lead: <strong>${esc(owner)}</strong>` : ""}
+        </div>
+      </div>
+      <span class="badge badge-neutral">${doneCount}/${items.length}</span>
+    </div>
+    <ul class="checklist-items-list">
+      ${items.length ? items.map(it => `
+        <li class="checklist-item-row ${it.done ? "checked" : ""}">
+          <label>
+            <input type="checkbox" data-chk-toggle="${esc(it.id)}" ${it.done ? "checked" : ""} />
+            <span>${esc(it.text)}</span>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm no-print" data-chk-del="${esc(it.id)}" title="Remove item">✕</button>
+        </li>
+      `).join("") : `<li class="cell-sub" style="padding:12px 0;">No items yet. Add one on the left!</li>`}
+    </ul>
+    <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #d6d3d1;font-size:12px;color:#57534e;display:flex;justify-content:space-between;">
+      <span>Verified By: ___________________________</span>
+      <span>Time Completed: ____________</span>
+    </div>
+  `;
+}
+
+function applyQrPreset(key) {
+  const p = QR_PRESETS[key] || QR_PRESETS.catering;
+  document.getElementById("qrTitle").value = p.title;
+  document.getElementById("qrSubtitle").value = p.subtitle;
+  document.getElementById("qrUrl").value = state.settings.cateringUrl || "https://www.chick-fil-a.com/catering";
+  document.getElementById("qrFooter").value = p.footer;
+  renderQrPreview();
+}
+
+function renderQrPreview() {
+  const el = document.getElementById("qrPreview");
+  if (!el) return;
+  const title = document.getElementById("qrTitle").value.trim() || "Order Catering Online";
+  const subtitle = document.getElementById("qrSubtitle").value.trim();
+  const url = document.getElementById("qrUrl").value.trim() || state.settings.cateringUrl || "https://www.chick-fil-a.com/catering";
+  const format = document.getElementById("qrFormat").value || "counter";
+  const footer = document.getElementById("qrFooter").value.trim();
+  const cellSize = format === "stuffer" ? 4 : format === "tent" ? 5 : 6;
+
+  el.className = `printable-sheet printable-qr format-${format}`;
+  el.innerHTML = `
+    <div class="brand-mark" style="width:44px;height:44px;font-size:17px;">PH</div>
+    <div>
+      <h2 style="margin:0;font-size:${format === "stuffer" ? "20px" : "24px"};">${esc(title)}</h2>
+      ${subtitle ? `<p style="margin:6px 0 0;color:#57534e;font-size:14px;">${esc(subtitle)}</p>` : ""}
+    </div>
+    <div class="qr-render-box">${makeQrSvg(url, cellSize)}</div>
+    <div style="font-size:12px;color:#57534e;word-break:break-all;">${esc(url)}</div>
+    ${footer ? `<div style="font-size:13px;font-weight:600;color:#1c1917;border-top:1px solid #e7e5e4;padding-top:10px;width:100%;">${esc(footer)}</div>` : ""}
+  `;
+}
+
+function renderSavedPrintables() {
+  const tbody = document.getElementById("savedPrintablesBody");
+  if (!tbody) return;
+  const list = [...(state.printables || [])].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="cell-sub" style="text-align:center;padding:18px;">No saved printables yet. Build a Flyer, Checklist, or QR Sign and click <strong>Save to Favorites</strong>.</td></tr>`;
+    return;
+  }
+  const typeLabels = { flyer: "Flyer", checklist: "Checklist", qr: "QR Sign" };
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td><span class="badge badge-brand">${esc(typeLabels[p.type] || p.type)}</span></td>
+      <td><strong>${esc(p.title)}</strong></td>
+      <td class="cell-sub">${esc((p.updatedAt || "").slice(0, 10))}</td>
+      <td style="text-align:right;">
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary btn-sm" data-printable-load="${esc(p.id)}">Load &amp; Edit</button>
+          <button type="button" class="btn btn-danger btn-sm" data-printable-del="${esc(p.id)}">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function switchToolsTab(tabKey) {
+  const key = TOOLS_TAB_LABELS[tabKey] ? tabKey : "flyer";
+  state.toolsTab = key;
+  const crumb = document.getElementById("toolsCrumbLabel");
+  if (crumb) crumb.textContent = TOOLS_TAB_LABELS[key];
+  document.querySelectorAll(".admin-crumb-btn[data-tools-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.toolsTab === key);
+  });
+  const panels = {
+    flyer: document.getElementById("toolsPanelFlyer"),
+    checklist: document.getElementById("toolsPanelChecklist"),
+    qr: document.getElementById("toolsPanelQr"),
+    saved: document.getElementById("toolsPanelSaved")
+  };
+  for (const [k, el] of Object.entries(panels)) {
+    if (el) el.style.display = k === key ? "" : "none";
+  }
+  if (key === "saved") renderSavedPrintables();
+}
+
+function renderTools() {
+  if (!state.toolsInitialized) {
+    state.toolsInitialized = true;
+    applyFlyerPreset("corporate");
+    applyChecklistPreset("blitz");
+    applyQrPreset("catering");
+  } else {
+    renderFlyerPreview();
+    renderChecklistPreview();
+    renderQrPreview();
+  }
+  renderSavedPrintables();
+  switchToolsTab(state.toolsTab || "flyer");
+}
+
 function renderSidebarUser() {
   const bar = document.getElementById("sidebarUserBar");
   if (!bar) return;
@@ -2598,6 +2927,159 @@ function bindEvents() {
   document.querySelectorAll(".admin-crumb-btn[data-admin-tab]").forEach(btn => {
     btn.onclick = () => switchAdminTab(btn.dataset.adminTab);
   });
+  document.querySelectorAll(".admin-crumb-btn[data-tools-tab]").forEach(btn => {
+    btn.onclick = () => switchToolsTab(btn.dataset.toolsTab);
+  });
+
+  // Printables & Tools events
+  document.getElementById("flyerPresetSelect").onchange = e => applyFlyerPreset(e.target.value);
+  ["flyerHeadline", "flyerSubheadline", "flyerOffer", "flyerBullets", "flyerContact"].forEach(id => {
+    document.getElementById(id).oninput = renderFlyerPreview;
+  });
+  document.getElementById("btnPrintFlyer").onclick = () => printPrintableElement(document.getElementById("flyerPreview"));
+  document.getElementById("btnSaveFlyer").onclick = async () => {
+    const title = document.getElementById("flyerHeadline").value.trim() || "Catering Flyer";
+    await store.put("printables", {
+      id: makeId("prt"),
+      type: "flyer",
+      title,
+      data: {
+        headline: title,
+        subheadline: document.getElementById("flyerSubheadline").value.trim(),
+        offer: document.getElementById("flyerOffer").value.trim(),
+        bullets: document.getElementById("flyerBullets").value,
+        contact: document.getElementById("flyerContact").value.trim()
+      },
+      updatedAt: new Date().toISOString()
+    });
+    toast("Flyer saved to Favorites!", "success");
+    await refreshData();
+  };
+
+  document.getElementById("checklistPresetSelect").onchange = e => applyChecklistPreset(e.target.value);
+  ["checklistTitle", "checklistDate", "checklistOwner"].forEach(id => {
+    document.getElementById(id).oninput = renderChecklistPreview;
+  });
+  document.getElementById("btnAddChecklistItem").onclick = () => {
+    const inp = document.getElementById("checklistNewItem");
+    const text = inp.value.trim();
+    if (!text) return;
+    state.toolsChecklistItems.push({ id: makeId("chk"), text, done: false });
+    inp.value = "";
+    renderChecklistPreview();
+  };
+  document.getElementById("checklistNewItem").onkeydown = e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      document.getElementById("btnAddChecklistItem").click();
+    }
+  };
+  document.getElementById("checklistPreview").onclick = e => {
+    const toggle = e.target.closest("[data-chk-toggle]");
+    if (toggle) {
+      const it = state.toolsChecklistItems.find(x => x.id === toggle.dataset.chkToggle);
+      if (it) {
+        it.done = toggle.checked;
+        renderChecklistPreview();
+      }
+      return;
+    }
+    const del = e.target.closest("[data-chk-del]");
+    if (del) {
+      state.toolsChecklistItems = state.toolsChecklistItems.filter(x => x.id !== del.dataset.chkDel);
+      renderChecklistPreview();
+    }
+  };
+  document.getElementById("btnResetChecklist").onclick = () => {
+    state.toolsChecklistItems.forEach(i => { i.done = false; });
+    renderChecklistPreview();
+  };
+  document.getElementById("btnPrintChecklist").onclick = () => printPrintableElement(document.getElementById("checklistPreview"));
+  document.getElementById("btnSaveChecklist").onclick = async () => {
+    const title = document.getElementById("checklistTitle").value.trim() || "Shift Checklist";
+    await store.put("printables", {
+      id: makeId("prt"),
+      type: "checklist",
+      title,
+      data: {
+        title,
+        date: document.getElementById("checklistDate").value,
+        owner: document.getElementById("checklistOwner").value.trim(),
+        items: state.toolsChecklistItems
+      },
+      updatedAt: new Date().toISOString()
+    });
+    toast("Checklist saved to Favorites!", "success");
+    await refreshData();
+  };
+
+  document.getElementById("qrPresetSelect").onchange = e => applyQrPreset(e.target.value);
+  ["qrTitle", "qrSubtitle", "qrUrl", "qrFormat", "qrFooter"].forEach(id => {
+    document.getElementById(id).oninput = renderQrPreview;
+  });
+  document.getElementById("btnPrintQr").onclick = () => printPrintableElement(document.getElementById("qrPreview"));
+  document.getElementById("btnSaveQr").onclick = async () => {
+    const title = document.getElementById("qrTitle").value.trim() || "QR Code Sign";
+    await store.put("printables", {
+      id: makeId("prt"),
+      type: "qr",
+      title,
+      data: {
+        title,
+        subtitle: document.getElementById("qrSubtitle").value.trim(),
+        url: document.getElementById("qrUrl").value.trim(),
+        format: document.getElementById("qrFormat").value,
+        footer: document.getElementById("qrFooter").value.trim()
+      },
+      updatedAt: new Date().toISOString()
+    });
+    toast("QR Sign saved to Favorites!", "success");
+    await refreshData();
+  };
+
+  document.getElementById("savedPrintablesBody").onclick = async e => {
+    const loadBtn = e.target.closest("[data-printable-load]");
+    if (loadBtn) {
+      const p = state.printables.find(x => x.id === loadBtn.dataset.printableLoad);
+      if (!p) return;
+      state.toolsInitialized = true;
+      if (p.type === "flyer") {
+        document.getElementById("flyerHeadline").value = p.data.headline || "";
+        document.getElementById("flyerSubheadline").value = p.data.subheadline || "";
+        document.getElementById("flyerOffer").value = p.data.offer || "";
+        document.getElementById("flyerBullets").value = p.data.bullets || "";
+        document.getElementById("flyerContact").value = p.data.contact || "";
+        renderFlyerPreview();
+        switchToolsTab("flyer");
+      } else if (p.type === "checklist") {
+        document.getElementById("checklistTitle").value = p.data.title || "";
+        document.getElementById("checklistDate").value = p.data.date || "";
+        document.getElementById("checklistOwner").value = p.data.owner || "";
+        state.toolsChecklistItems = (p.data.items || []).map(i => ({ ...i }));
+        renderChecklistPreview();
+        switchToolsTab("checklist");
+      } else if (p.type === "qr") {
+        document.getElementById("qrTitle").value = p.data.title || "";
+        document.getElementById("qrSubtitle").value = p.data.subtitle || "";
+        document.getElementById("qrUrl").value = p.data.url || "";
+        document.getElementById("qrFormat").value = p.data.format || "counter";
+        document.getElementById("qrFooter").value = p.data.footer || "";
+        renderQrPreview();
+        switchToolsTab("qr");
+      }
+      toast(`Loaded "${p.title}"`, "info");
+      return;
+    }
+
+    const delBtn = e.target.closest("[data-printable-del]");
+    if (delBtn) {
+      const p = state.printables.find(x => x.id === delBtn.dataset.printableDel);
+      if (!p || !confirm(`Delete saved printable "${p.title}"?`)) return;
+      await store.delete("printables", p.id);
+      toast("Saved printable deleted.", "info");
+      await refreshData();
+    }
+  };
   document.getElementById("closeDrawerBtn").onclick = closeLeadDrawer;
   document.getElementById("leadDrawerOverlay").onclick = e => { if (e.target.id === "leadDrawerOverlay") closeLeadDrawer(); };
 

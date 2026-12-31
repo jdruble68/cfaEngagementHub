@@ -55,6 +55,7 @@ const ALLOWED_COLLECTIONS = new Set([
   "donations",
   "events",
   "marketingSpend",
+  "printables",
   "meta"
 ]);
 

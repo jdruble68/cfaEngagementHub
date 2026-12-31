@@ -65,6 +65,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
           Marketing Spend
         </button>
+        <button class="nav-item" data-view="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Printables &amp; Tools
+        </button>
       </nav>
 
       <div class="nav-section-label">Coming Next</div>
@@ -77,11 +81,6 @@
         <button class="nav-item" data-view="soon-guest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Guest Care
-          <span class="nav-pill-soon">Soon</span>
-        </button>
-        <button class="nav-item" data-view="soon-tools">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Printables &amp; Tools
           <span class="nav-pill-soon">Soon</span>
         </button>
       </nav>
@@ -603,10 +602,244 @@
           </div>
         </section>
 
+        <!-- VIEW: PRINTABLES & TOOLS -->
+        <section class="view" id="view-tools">
+          <div class="admin-breadcrumb-bar">
+            <div class="admin-breadcrumb-trail">
+              <span>Printables &amp; Tools</span>
+              <span class="crumb-sep">›</span>
+              <strong id="toolsCrumbLabel">Catering &amp; Blitz Flyers</strong>
+            </div>
+            <div class="admin-breadcrumb-tabs" role="tablist">
+              <button type="button" class="admin-crumb-btn active" data-tools-tab="flyer">Catering &amp; Blitz Flyers</button>
+              <button type="button" class="admin-crumb-btn" data-tools-tab="checklist">Event &amp; Shift Checklists</button>
+              <button type="button" class="admin-crumb-btn" data-tools-tab="qr">QR Code Signage</button>
+              <button type="button" class="admin-crumb-btn" data-tools-tab="saved">Saved Printables <span class="nav-badge" id="toolsSavedCount" style="margin-left:4px;">0</span></button>
+            </div>
+          </div>
+
+          <!-- Tool 1: Catering & Blitz Flyers -->
+          <div class="tools-panel" id="toolsPanelFlyer">
+            <div class="tools-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Flyer Builder</h3>
+                    <p>Customize a brand-matched flyer for drop-bys, schools, or events</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label>Quick Preset</label>
+                      <select class="select" id="flyerPresetSelect">
+                        <option value="corporate">Corporate Lunch Drop-By</option>
+                        <option value="school">School &amp; Teacher Appreciation</option>
+                        <option value="church">Church &amp; Community Group</option>
+                        <option value="spirit">Spirit Night / Fundraiser</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <label>Headline</label>
+                      <input class="input" id="flyerHeadline" />
+                    </div>
+                    <div class="form-field full">
+                      <label>Subheadline</label>
+                      <input class="input" id="flyerSubheadline" />
+                    </div>
+                    <div class="form-field full">
+                      <label>Promo / Offer Callout</label>
+                      <input class="input" id="flyerOffer" />
+                    </div>
+                    <div class="form-field full">
+                      <label>Highlights (one per line)</label>
+                      <textarea class="textarea" id="flyerBullets" rows="4"></textarea>
+                    </div>
+                    <div class="form-field full">
+                      <label>Footer Contact Line</label>
+                      <input class="input" id="flyerContact" />
+                    </div>
+                    <div class="form-field full" style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                      <button type="button" class="btn btn-primary" id="btnPrintFlyer">Print / Save PDF</button>
+                      <button type="button" class="btn btn-secondary" id="btnSaveFlyer">Save to Favorites</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Live Flyer Preview</h3>
+                    <p>Prints cleanly on standard 8.5 × 11" paper</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="printable-sheet printable-flyer" id="flyerPreview"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 2: Event & Shift Checklists -->
+          <div class="tools-panel" id="toolsPanelChecklist" style="display:none;">
+            <div class="tools-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Checklist Builder</h3>
+                    <p>Build reusable prep checklists for blitzes, spirit nights, and catering deliveries</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label>Checklist Template</label>
+                      <select class="select" id="checklistPresetSelect">
+                        <option value="blitz">Catering Blitz Drop-By Kit</option>
+                        <option value="spirit">Spirit Night / Community Event Setup</option>
+                        <option value="delivery">Large Catering Order Prep &amp; Delivery</option>
+                        <option value="school">School / Teacher Appreciation Setup</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <label>Checklist Title</label>
+                      <input class="input" id="checklistTitle" />
+                    </div>
+                    <div class="form-field">
+                      <label>Event / Shift Date</label>
+                      <input class="input" type="date" id="checklistDate" />
+                    </div>
+                    <div class="form-field">
+                      <label>Lead / Assigned To</label>
+                      <input class="input" id="checklistOwner" placeholder="e.g. Dawn" />
+                    </div>
+                    <div class="form-field full">
+                      <label>Add Checklist Item</label>
+                      <div style="display:flex;gap:8px;">
+                        <input class="input" id="checklistNewItem" placeholder="e.g. Pack 25 catering menus &amp; business cards" style="flex:1;" />
+                        <button type="button" class="btn btn-secondary" id="btnAddChecklistItem">Add</button>
+                      </div>
+                    </div>
+                    <div class="form-field full" style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                      <button type="button" class="btn btn-primary" id="btnPrintChecklist">Print / Save PDF</button>
+                      <button type="button" class="btn btn-secondary" id="btnSaveChecklist">Save to Favorites</button>
+                      <button type="button" class="btn btn-ghost" id="btnResetChecklist">Uncheck All</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Interactive &amp; Printable Checklist</h3>
+                    <p id="checklistProgressLabel">0 of 0 completed</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="printable-sheet printable-checklist" id="checklistPreview"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 3: QR Code Signage -->
+          <div class="tools-panel" id="toolsPanelQr" style="display:none;">
+            <div class="tools-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>QR Code Signage Builder</h3>
+                    <p>Generate scannable counter signs, table tents, and bag stuffers</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label>Sign Preset</label>
+                      <select class="select" id="qrPresetSelect">
+                        <option value="catering">Order Catering Online</option>
+                        <option value="blitz">Schedule a Free Office Tasting</option>
+                        <option value="custom">Custom Link / Event Sign</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <label>Sign Title</label>
+                      <input class="input" id="qrTitle" />
+                    </div>
+                    <div class="form-field full">
+                      <label>Call to Action</label>
+                      <input class="input" id="qrSubtitle" />
+                    </div>
+                    <div class="form-field full">
+                      <label>Destination URL</label>
+                      <input class="input" type="url" id="qrUrl" />
+                    </div>
+                    <div class="form-field">
+                      <label>Layout Format</label>
+                      <select class="select" id="qrFormat">
+                        <option value="counter">Counter Sign (8.5 × 11)</option>
+                        <option value="tent">Table Tent (5 × 7)</option>
+                        <option value="stuffer">Bag Stuffer (4 × 6)</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label>Footer Note / Promo Code</label>
+                      <input class="input" id="qrFooter" placeholder="Optional" />
+                    </div>
+                    <div class="form-field full" style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                      <button type="button" class="btn btn-primary" id="btnPrintQr">Print / Save PDF</button>
+                      <button type="button" class="btn btn-secondary" id="btnSaveQr">Save to Favorites</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Live Signage Preview</h3>
+                    <p>Scan with your phone camera to test the QR code before printing</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="printable-sheet printable-qr" id="qrPreview"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 4: Saved Printables -->
+          <div class="tools-panel" id="toolsPanelSaved" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Saved Printables</h3>
+                  <p>Reuse your store's favorite flyers, checklists, and QR signs anytime</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Type</th>
+                        <th>Title</th>
+                        <th>Updated</th>
+                        <th style="text-align:right;">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="savedPrintablesBody">
+                      <tr><td colspan="4" class="cell-sub" style="text-align:center;padding:18px;">No saved printables yet.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- VIEW: COMING SOON MODULES -->
         <section class="view" id="view-soon-team"></section>
         <section class="view" id="view-soon-guest"></section>
-        <section class="view" id="view-soon-tools"></section>
 
         <!-- VIEW: ADMINISTRATION -->
         <section class="view" id="view-settings">
@@ -1342,6 +1575,7 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="boundary-data.js"></script>
   <script src="ai-scout.js"></script>
   <script src="sequences.js"></script>
