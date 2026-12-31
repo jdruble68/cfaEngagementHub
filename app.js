@@ -2528,7 +2528,7 @@ function openUserModal(user = null) {
   document.getElementById("userPasswordHint").textContent = isEdit
     ? "Enter a new password to reset it, or leave blank to keep the existing password."
     : "Set a password for this user (minimum 4 characters).";
-  openModal("userModalOverlay");
+  document.getElementById("userModalOverlay").classList.add("open");
 }
 
 function renderComingSoon(viewKey) {
@@ -2818,7 +2818,7 @@ function bindEvents() {
         };
         await store.put("users", record);
       }
-      closeModal("userModalOverlay");
+      document.getElementById("userModalOverlay").classList.remove("open");
       await loadUsers();
       renderUserManagement();
       toast(editId ? "User updated!" : "User added!", "success");

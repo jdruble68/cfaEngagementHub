@@ -103,7 +103,7 @@ async function initDatabase() {
       await dbPool.query(
         `INSERT INTO hub_users (id, username, name, email, role, password_hash, active)
          VALUES
-           ('user-admin', 'admin', 'Joe Ruble (Admin)', 'jruble@wcatrojans.org', 'admin', $1, TRUE),
+           ('user-admin', 'admin', 'Jon Ruble (Admin)', 'jruble@wcatrojans.org', 'admin', $1, TRUE),
            ('user-dawn', 'dawn', 'Dawn', 'peacehavencfa@gmail.com', 'admin', $1, TRUE)
          ON CONFLICT (id) DO NOTHING`,
         [initialHash]

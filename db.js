@@ -469,7 +469,7 @@ class HubStore {
       if (!localUsers.length) {
         const now = new Date().toISOString();
         await this.bulkPut("users", [
-          { id: "user-admin", username: "admin", name: "Joe Ruble (Admin)", email: "jruble@wcatrojans.org", role: "admin", active: true, hasPassword: false, lastLogin: null, createdAt: now },
+          { id: "user-admin", username: "admin", name: "Jon Ruble (Admin)", email: "jruble@wcatrojans.org", role: "admin", active: true, hasPassword: false, lastLogin: null, createdAt: now },
           { id: "user-dawn", username: "dawn", name: "Dawn", email: "peacehavencfa@gmail.com", role: "admin", active: true, hasPassword: false, lastLogin: null, createdAt: now }
         ]);
       }
