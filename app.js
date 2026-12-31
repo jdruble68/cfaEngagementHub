@@ -173,6 +173,11 @@ function updateChrome() {
   if (donBadge) donBadge.textContent = pendingDonCount;
   const evtBadge = document.getElementById("navEventCount");
   if (evtBadge) evtBadge.textContent = state.events.filter(e => e.status !== "Passed").length;
+  const syncEl = document.getElementById("sidebarSyncStatus");
+  if (syncEl) {
+    syncEl.textContent = store.mode === "remote" ? "☁️ Cloud Synced (PostgreSQL)" : "💾 Local Browser Storage";
+    syncEl.style.color = store.mode === "remote" ? "#5eead4" : "var(--sidebar-muted)";
+  }
 
   const meta = VIEW_META[state.view] || VIEW_META.dashboard;
   document.getElementById("pageTitle").textContent = meta.title;
@@ -2654,18 +2659,20 @@ function bindEvents() {
 /* ================= BOOT ================= */
 (async function boot() {
   try {
-    await store.init();
+    let useRemoteDb = false;
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       try {
         const cfgRes = await fetch("/api/config");
         if (cfgRes.ok) {
           const cfg = await cfgRes.json();
           state.serverAiReady = Boolean(cfg.serverAiReady);
+          useRemoteDb = Boolean(cfg.dbReady);
         }
       } catch {
         // Ignore if served from a static server without /api/config
       }
     }
+    await store.init({ useRemote: useRemoteDb });
     bindEvents();
     await refreshData();
   } catch (err) {

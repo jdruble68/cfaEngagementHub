@@ -446,36 +446,43 @@ function openDatabase() {
 class HubStore {
   constructor() {
     this.db = null;
+    this.mode = "local"; // "remote" (Railway PostgreSQL) or "local" (IndexedDB)
   }
 
-  async init() {
-    this.db = await openDatabase();
+  async init(options = {}) {
+    if (options.useRemote) {
+      this.mode = "remote";
+    } else {
+      this.mode = "local";
+      this.db = await openDatabase();
+    }
+
     const settings = await this.getSettings();
     if (!settings) {
       await this.saveSettings(DEFAULT_SETTINGS);
     }
     const seqs = await this.getAll("sequences");
     if (!seqs.length) {
-      for (const s of DEFAULT_SEQUENCES) {
-        await this.put("sequences", s);
-      }
+      await this.bulkPut("sequences", DEFAULT_SEQUENCES);
     }
     const evts = await this.getAll("events");
     const existingEvtIds = new Set(evts.map(e => e.id));
+    const eventsToSeed = [];
     for (const ev of PORTAL_SEED_EVENTS) {
       if (!existingEvtIds.has(ev.id)) {
-        await this.put("events", { ...ev, inTradeArea: isPointInTradeArea(ev.lat, ev.lng) });
+        eventsToSeed.push({ ...ev, inTradeArea: isPointInTradeArea(ev.lat, ev.lng) });
       } else {
-        // Backfill lat/lng/inTradeArea on existing seed events if missing
         const cur = evts.find(e => e.id === ev.id);
         if (cur && cur.lat == null && ev.lat != null) {
           cur.lat = ev.lat;
           cur.lng = ev.lng;
           cur.inTradeArea = isPointInTradeArea(ev.lat, ev.lng);
-          await this.put("events", cur);
+          eventsToSeed.push(cur);
         }
       }
     }
+    if (eventsToSeed.length) await this.bulkPut("events", eventsToSeed);
+
     const spend = await this.getAll("marketingSpend");
     if (!spend.length) {
       const y = new Date().getFullYear();
@@ -486,15 +493,18 @@ class HubStore {
         { id: "mkt-seed-4", date: `${y}-01-15`, account: "Services", campaign: "Marketing Services & Design (Portal Baseline)", amount: 2850, attributedRevenue: 0, notes: "Matches 0.03% vs 0.03% regional avg." },
         { id: "mkt-seed-5", date: `${y}-01-15`, account: "Fundraising", campaign: "Community Fundraising Support (Portal Baseline)", amount: 2850, attributedRevenue: 0, notes: "Matches 0.03% regional avg." }
       ];
-      for (const sp of base) await this.put("marketingSpend", sp);
+      await this.bulkPut("marketingSpend", base);
     }
+
     const existingLeads = await this.getAll("leads");
     const existingLeadIds = new Set(existingLeads.map(l => l.id));
     const existingLeadNames = new Set(existingLeads.map(l => (l.company || "").trim().toLowerCase()));
     const today = todayStr();
+    const leadsToSeed = [];
+
     for (const tl of TRADE_AREA_LEADS) {
       if (!existingLeadIds.has(tl.id) && !existingLeadNames.has(tl.company.toLowerCase())) {
-        await this.put("leads", {
+        leadsToSeed.push({
           id: tl.id,
           company: tl.company,
           contactName: "",
@@ -523,7 +533,7 @@ class HubStore {
       for (const b of TRADE_AREA_OSM_BUSINESSES) {
         const normName = (b.company || "").trim().toLowerCase();
         if (!normName || existingLeadIds.has(b.id) || existingLeadNames.has(normName)) continue;
-        await this.put("leads", {
+        leadsToSeed.push({
           id: b.id,
           company: b.company,
           contactName: "",
@@ -550,13 +560,19 @@ class HubStore {
         existingLeadNames.add(normName);
       }
     }
+    if (leadsToSeed.length) await this.bulkPut("leads", leadsToSeed);
   }
 
   tx(storeName, mode = "readonly") {
     return this.db.transaction(storeName, mode).objectStore(storeName);
   }
 
-  getAll(storeName) {
+  async getAll(storeName) {
+    if (this.mode === "remote") {
+      const res = await fetch(`/api/store/${encodeURIComponent(storeName)}`);
+      if (!res.ok) throw new Error(`Sync read failed (${res.status})`);
+      return await res.json();
+    }
     return new Promise((resolve, reject) => {
       const req = this.tx(storeName).getAll();
       req.onsuccess = () => resolve(req.result || []);
@@ -564,7 +580,12 @@ class HubStore {
     });
   }
 
-  get(storeName, key) {
+  async get(storeName, key) {
+    if (this.mode === "remote") {
+      const res = await fetch(`/api/store/${encodeURIComponent(storeName)}/${encodeURIComponent(key)}`);
+      if (!res.ok) throw new Error(`Sync get failed (${res.status})`);
+      return await res.json();
+    }
     return new Promise((resolve, reject) => {
       const req = this.tx(storeName).get(key);
       req.onsuccess = () => resolve(req.result);
@@ -572,7 +593,17 @@ class HubStore {
     });
   }
 
-  put(storeName, value) {
+  async put(storeName, value) {
+    if (this.mode === "remote") {
+      const key = storeName === "meta" ? value.key : value.id;
+      const res = await fetch(`/api/store/${encodeURIComponent(storeName)}/${encodeURIComponent(key)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(value)
+      });
+      if (!res.ok) throw new Error(`Sync save failed (${res.status})`);
+      return value;
+    }
     return new Promise((resolve, reject) => {
       const req = this.tx(storeName, "readwrite").put(value);
       req.onsuccess = () => resolve(value);
@@ -580,7 +611,30 @@ class HubStore {
     });
   }
 
-  delete(storeName, key) {
+  async bulkPut(storeName, items) {
+    if (!items || !items.length) return;
+    if (this.mode === "remote") {
+      const res = await fetch(`/api/store/${encodeURIComponent(storeName)}/bulk`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items })
+      });
+      if (!res.ok) throw new Error(`Sync bulk save failed (${res.status})`);
+      return;
+    }
+    for (const item of items) {
+      await this.put(storeName, item);
+    }
+  }
+
+  async delete(storeName, key) {
+    if (this.mode === "remote") {
+      const res = await fetch(`/api/store/${encodeURIComponent(storeName)}/${encodeURIComponent(key)}`, {
+        method: "DELETE"
+      });
+      if (!res.ok) throw new Error(`Sync delete failed (${res.status})`);
+      return;
+    }
     return new Promise((resolve, reject) => {
       const req = this.tx(storeName, "readwrite").delete(key);
       req.onsuccess = () => resolve();
@@ -588,7 +642,14 @@ class HubStore {
     });
   }
 
-  clear(storeName) {
+  async clear(storeName) {
+    if (this.mode === "remote") {
+      const res = await fetch(`/api/store/${encodeURIComponent(storeName)}`, {
+        method: "DELETE"
+      });
+      if (!res.ok) throw new Error(`Sync clear failed (${res.status})`);
+      return;
+    }
     return new Promise((resolve, reject) => {
       const req = this.tx(storeName, "readwrite").clear();
       req.onsuccess = () => resolve();

@@ -1,10 +1,13 @@
 {
   "name": "cfa-engagement-hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "PeaceHaven CFA (01186) Community Engagement & Catering Growth Hub",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
   },
   "engines": {
     "node": ">=18.0.0"
